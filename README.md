@@ -1,11 +1,17 @@
 # Arcana Mirror
 
-Arcana Mirror 是一个偏向自我观照的塔罗网页应用。它希望把“抽牌”做成一种缓慢、安静、有仪式感的体验，把“解读”做成一种温和、可反思、不过度宿命化的阅读过程。
+Arcana Mirror 是一个以“象征性反思”而不是“宿命式预言”为核心的塔罗 Web 应用。它把抽牌做成一段缓慢、克制、有仪式感的交互，把解读做成温和、可阅读、可回看的心理支持型内容。
 
-这不是一个强调恐惧、绝对预言或戏剧化宿命的产品。  
-它更像一个用卡牌帮助你整理问题、理解情绪、看见模式的数字空间。
+这个项目当前已经覆盖 MVP 的核心体验，并且在抽卡阶段加入了摄像头手势增强模式：
 
-当前网页视觉采用一条新的混合方向：
+- 首页、单张牌、三张牌、结果页、卡牌库、关于页
+- 中英文双语切换
+- 手势抽卡弹层：摄像头识别手部，支持移动卷轴与捏合点击
+- 触控 / 鼠标 fallback：摄像头不可用时自动回退到原有卷轴流程
+- 前后端分离的 REST API
+- PostgreSQL + Prisma 持久化阅读结果
+
+当前网页视觉采用一条混合方向：
 
 - 首页保留 Apple 式产品清晰度与大留白，但色彩更接近塔罗的深紫、烟金与羊皮纸暖调
 - 抽牌、结果、卡牌库更偏安静克制的玻璃层级界面
@@ -14,22 +20,34 @@ Arcana Mirror 是一个偏向自我观照的塔罗网页应用。它希望把“
 
 ## 网页功能导览
 
-### 1. 首页
+## 当前体验
 
-首页负责建立整个产品的氛围与入口。
+- 首页负责建立产品气质，并引导进入单张牌或三张牌阅读。
+- 抽卡页先让用户输入问题，再点击“开始仪式”进入抽卡流程。
+- 默认会打开一个仪式抽卡弹层：
+  - 桌面端以居中 modal 呈现
+  - 移动端以更贴近全屏 sheet 的方式呈现
+- 手势模式下，食指指尖用于移动悬浮指针，拇指和食指捏合用于“点击”。
+- 单张牌流程中，捏合一次选牌，牌面翻开后再捏合一次进入完整阅读。
+- 三张牌流程中，捏合一次只选出一张牌；三张都翻开之后，才允许再次捏合进入完整阅读。
+- 如果摄像头不支持、权限被拒、初始化失败或长时间丢手，流程会自动回退到原有的拖拽 / 滚轮 / 点击卷轴，不阻断阅读。
 
-你可以在这里：
+## 产品原则
 
-- 了解 Arcana Mirror 的整体气质与定位
-- 选择进入单张牌阅读或三张牌阵阅读
-- 浏览卡牌库
-- 阅读关于塔罗使用方式的说明
+- 神秘，但不廉价
+- 灵性，但不迷信
+- 反思导向，而不是决定论
+- 优雅、克制、可读
+- 情绪上温和，不制造恐惧
 
-### 2. 单张牌阅读
+解读文案应尽量使用这种表达方式：
 
-适合一个当下很明确、很集中的问题。
+- “这张牌提示……”
+- “你可能正处于一个……的阶段”
+- “这组牌邀请你去反思……”
+- “一个有帮助的下一步也许是……”
 
-这个页面支持：
+避免使用绝对化、操控性或恐吓式语言。
 
 - 输入你自己的问题
 - 使用预设问题提示
@@ -167,7 +185,7 @@ Arcana Mirror 是一个偏向自我观照的塔罗网页应用。它希望把“
 - 恐惧式预言
 - 医疗、法律、财务等专业判断
 
-## 当前网页包含的主要页面
+## 主要页面
 
 - `/`：首页
 - `/draw/single`：单张牌阅读
@@ -175,11 +193,14 @@ Arcana Mirror 是一个偏向自我观照的塔罗网页应用。它希望把“
 - `/reading/[id]`：阅读结果页
 - `/cards`：卡牌库
 - `/cards/[slug]`：卡牌详情页
-- `/about`：关于与说明
+- `/about`：关于与使用说明
+- `/login`：登录页
+- `/register`：注册页
+- `/me`：当前用户页
 
-## 项目状态
+账号相关页面目前是基础能力，核心产品体验仍然围绕匿名可用的塔罗阅读展开。
 
-当前版本已经覆盖 MVP 的核心体验：
+## 技术架构
 
 - 首页
 - 单张牌阅读
@@ -197,27 +218,48 @@ Arcana Mirror 是一个偏向自我观照的塔罗网页应用。它希望把“
 - 每日抽牌
 - 收藏与分享
 
-## 技术说明
-
-这个仓库是一个 `pnpm workspace` monorepo：
-
-- `apps/web`: Next.js 前端
-- `apps/api`: NestJS 后端
-- `PostgreSQL + Prisma`: 数据存储与 ORM
+- `apps/web`：Next.js 16 + React 19 + Tailwind CSS 4
+- `apps/api`：NestJS + Prisma
+- `PostgreSQL`：主数据库
+- `@mediapipe/tasks-vision`：手势识别
+- `motion`：过渡、翻牌和卷轴动效
 
 前端负责：
 
-- 页面与交互体验
-- 抽牌流程
-- 结果页展示
-- 国际化文案呈现
+- 页面与仪式交互
+- 手势抽卡弹层与 fallback 流程
+- 卡牌库与结果页渲染
+- 国际化文案切换
 
 后端负责：
 
-- 卡牌目录
-- 阅读生成
-- 阅读结果结构
-- 数据持久化
+- 卡牌目录与本地化数据
+- 单张牌 / 三张牌阅读生成
+- 阅读持久化
+- 鉴权基础能力
+
+## 仓库结构
+
+```text
+.
+├── apps/
+│   ├── api/   # NestJS API
+│   └── web/   # Next.js Web App
+├── docker-compose.yml
+├── README.md
+├── SPEC.md
+└── AGENTS.md
+```
+
+和抽卡流程直接相关的核心文件：
+
+- `apps/web/src/features/reading/draw-flow.tsx`
+- `apps/web/src/features/reading/ritual-gesture-modal.tsx`
+- `apps/web/src/features/reading/ritual-scroll-stage.tsx`
+- `apps/web/src/features/reading/hand-gesture.worker.ts`
+- `apps/web/src/lib/tarot-api.ts`
+- `apps/api/src/readings/readings.controller.ts`
+- `apps/api/src/readings/readings.service.ts`
 
 ## 本地开发
 
@@ -239,7 +281,7 @@ pnpm install
 docker compose up -d
 ```
 
-默认 PostgreSQL：
+默认 PostgreSQL 配置：
 
 - host: `localhost`
 - port: `5433`
@@ -303,9 +345,25 @@ pnpm start:api
 
 pnpm prisma:generate:api
 pnpm prisma:migrate:deploy:api
+
+pnpm --filter web lint
+pnpm --filter api test -- --runInBand src/readings/readings.service.spec.ts
 ```
 
-## 更多文档
+## 当前接口概览
 
-- [SPEC.md](./SPEC.md)
-- [AGENTS.md](./AGENTS.md)
+- `GET /cards`：获取卡牌列表
+- `GET /cards/:slug`：获取单张卡牌详情
+- `POST /readings/single`：创建单张牌阅读
+- `POST /readings/three`：创建三张牌阅读
+- `GET /readings/:id`：获取阅读结果
+- `POST /auth/register`：注册
+- `POST /auth/login`：登录
+- `GET /auth/me`：获取当前用户
+
+阅读接口支持 `locale` 查询参数，并支持可选的 `selectedCardIds` 请求字段。当前手势抽卡和 fallback 卷轴都会把前端实际选中的牌传给后端，确保“看到哪张、翻开的就是哪张”。
+
+## 文档
+
+- [SPEC.md](./SPEC.md)：当前产品与交互基线说明
+- [AGENTS.md](./AGENTS.md)：协作约束、产品方向与实现边界
