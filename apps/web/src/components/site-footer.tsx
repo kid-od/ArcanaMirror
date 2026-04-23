@@ -12,14 +12,14 @@ export async function SiteFooter() {
   ];
 
   return (
-    <footer className="border-t border-white/10 bg-[#090d18]/70">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-5 px-5 py-10 lg:px-8">
-        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+    <footer className="pb-8 pt-2">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-5 sm:px-6 lg:px-8">
+        <div className="glass-panel-soft flex flex-col gap-4 rounded-[2rem] px-6 py-6 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="font-display text-2xl text-[var(--color-foreground)]">
+            <p className="text-xl font-extrabold tracking-[-0.04em] text-[var(--color-command-strong)]">
               Arcana Mirror
             </p>
-            <p className="max-w-xl text-sm leading-6 text-[var(--color-muted)]">
+            <p className="mt-2 max-w-xl text-sm leading-7 text-[var(--color-muted)]">
               {messages.footer.description}
             </p>
           </div>
@@ -37,7 +37,7 @@ export async function SiteFooter() {
           </nav>
         </div>
 
-        <p className="text-xs leading-5 text-[var(--color-muted)]">
+        <p className="px-2 text-xs leading-5 text-[var(--color-muted)]">
           {messages.footer.note}
         </p>
       </div>

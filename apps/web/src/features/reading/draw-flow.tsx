@@ -164,37 +164,32 @@ export function DrawFlow({
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10 lg:space-y-12">
       <section
         ref={questionSectionRef}
         data-ritual-stage="question"
         style={{ scrollMarginTop: 'calc(var(--site-header-height) + 1rem)' }}
-        className="rounded-[2rem] border border-white/10 bg-[linear-gradient(135deg,_rgba(15,19,37,0.95),_rgba(28,33,56,0.9))] p-5 shadow-[0_28px_90px_rgba(0,0,0,0.28)] md:p-6"
+        className="glass-panel-soft hero-gradient rounded-[2.4rem] p-5 md:p-6 lg:p-7"
       >
         <div className="grid gap-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-start">
-          <div className="flex h-full flex-col">
-            <p className="text-xs uppercase tracking-[0.38em] text-[var(--color-accent-soft)]">
-              {messages.drawFlow.ritualFlow}
-            </p>
-            <h1 className="mt-4 font-display text-5xl leading-[0.95] text-[var(--color-foreground)] md:text-6xl">
+          <div className="flex min-w-0 h-full flex-col">
+            <p className="apple-eyebrow">{messages.drawFlow.ritualFlow}</p>
+            <h1 className="page-title mt-4 text-[var(--color-foreground)]">
               {title}
             </h1>
-            <p className="mt-4 max-w-2xl text-base leading-8 text-[var(--color-muted)]">
+            <p className="mt-5 max-w-2xl text-base leading-8 text-[var(--color-muted)]">
               {description}
             </p>
 
-            <div className="mt-6 flex flex-wrap gap-2 rounded-full border border-white/10 bg-white/5 p-1">
+            <div className="mt-6 flex flex-wrap gap-2 rounded-full border border-[var(--color-border-soft)] bg-[var(--color-chip-bg)] p-1">
               {chapters.map((chapter, index) => {
                 const active = chapters.indexOf(activeChapter) >= index;
 
                 return (
                   <div
                     key={chapter}
-                    className={`rounded-full px-4 py-2 text-xs uppercase tracking-[0.3em] ${
-                      active
-                        ? 'bg-[var(--color-panel-strong)] text-[var(--color-foreground)]'
-                        : 'text-[var(--color-muted)]'
-                    }`}
+                    data-active={active}
+                    className="apple-chip rounded-full px-4 py-2 text-xs uppercase tracking-[0.3em]"
                   >
                     {chapterLabels[chapter]}
                   </div>
@@ -202,11 +197,9 @@ export function DrawFlow({
               })}
             </div>
 
-            <div className="mt-8 rounded-[1.6rem] border border-white/10 bg-[rgba(8,12,24,0.32)] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
-              <p className="text-xs uppercase tracking-[0.35em] text-[var(--color-accent-soft)]">
-                {messages.drawFlow.supportEyebrow}
-              </p>
-              <h2 className="mt-3 font-display text-[2rem] leading-[1.02] text-[var(--color-foreground)]">
+            <div className="rounded-[1.8rem] bg-[var(--color-surface-lowest)] mt-9 p-5 shadow-[var(--shadow-soft)]">
+              <p className="apple-eyebrow">{messages.drawFlow.supportEyebrow}</p>
+              <h2 className="mt-3 text-[2rem] font-semibold leading-[1.02] tracking-[-0.04em] text-[var(--color-foreground)]">
                 {messages.drawFlow.supportTitle}
               </h2>
 
@@ -214,10 +207,10 @@ export function DrawFlow({
                 {messages.drawFlow.supportItems.map((item, index) => (
                   <article
                     key={item.title}
-                    className="rounded-[1.2rem] border border-white/10 bg-black/10 px-4 py-4"
+                    className="rounded-[1.35rem] border border-[var(--color-border-soft)] bg-[var(--color-button-secondary-bg)] px-4 py-4"
                   >
                     <div className="flex items-start gap-3">
-                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--color-accent)]/25 bg-[var(--color-panel-strong)] text-xs tracking-[0.25em] text-[var(--color-accent-soft)]">
+                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--color-border-soft)] bg-[var(--color-panel-highlight)] text-xs tracking-[0.25em] text-[var(--color-accent-soft)]">
                         {index + 1}
                       </span>
                       <div>
@@ -235,11 +228,9 @@ export function DrawFlow({
             </div>
           </div>
 
-          <div className="rounded-[1.7rem] border border-white/10 bg-[rgba(8,12,24,0.5)] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
-            <p className="text-xs uppercase tracking-[0.35em] text-[var(--color-accent-soft)]">
-              {messages.drawFlow.stepOne}
-            </p>
-            <h2 className="mt-3 font-display text-[2.2rem] text-[var(--color-foreground)]">
+          <div className="min-w-0 rounded-[1.9rem] bg-[var(--color-surface-lowest)] p-5 shadow-[var(--shadow-soft)]">
+            <p className="apple-eyebrow">{messages.drawFlow.stepOne}</p>
+            <h2 className="mt-3 text-[2.2rem] font-semibold leading-tight tracking-[-0.025em] text-[var(--color-foreground)]">
               {messages.drawFlow.stepTitle}
             </h2>
             <p className="mt-3 text-sm leading-7 text-[var(--color-muted)]">
@@ -253,7 +244,7 @@ export function DrawFlow({
                 onChange={(event) => handleQuestionChange(event.target.value)}
                 rows={5}
                 placeholder={messages.drawFlow.questionPlaceholder}
-                className="w-full rounded-[1.45rem] border border-white/10 bg-[#0c1224] px-5 py-4 text-base text-[var(--color-foreground)] outline-none transition-colors placeholder:text-[rgba(224,214,198,0.45)] focus:border-[var(--color-accent)]/35"
+                className="apple-input w-full rounded-[1.45rem] px-5 py-4 text-base"
               />
             </label>
 
@@ -263,7 +254,7 @@ export function DrawFlow({
                   key={prompt}
                   type="button"
                   onClick={() => handlePromptSelect(prompt)}
-                  className="rounded-full border border-white/10 px-4 py-2 text-left text-sm text-[var(--color-muted)] transition-colors hover:border-[var(--color-accent)]/30 hover:text-[var(--color-foreground)]"
+                  className="apple-chip rounded-full px-4 py-2 text-left text-sm"
                 >
                   {prompt}
                 </button>
@@ -275,13 +266,13 @@ export function DrawFlow({
                 type="button"
                 onClick={handleBeginRitual}
                 disabled={!questionReady}
-                className="inline-flex rounded-full bg-[var(--color-accent)] px-6 py-3 text-sm font-medium text-[#1a1524] transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-45"
+                className="apple-button-primary inline-flex rounded-full px-6 py-3 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-45"
               >
                 {messages.drawFlow.beginRitual}
               </button>
               <Link
                 href="/cards"
-                className="inline-flex rounded-full border border-white/10 px-5 py-3 text-sm text-[var(--color-foreground)] transition-colors hover:bg-white/6"
+                className="apple-button-secondary inline-flex rounded-full px-5 py-3 text-sm"
               >
                 {messages.drawFlow.exploreCardsFirst}
               </Link>

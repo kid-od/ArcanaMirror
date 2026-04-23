@@ -12,7 +12,7 @@ export default async function AboutPage() {
 
   return (
     <div className="space-y-10">
-      <section className="rounded-[2rem] border border-white/10 bg-[var(--color-panel)] p-6 shadow-[0_20px_70px_rgba(0,0,0,0.22)] md:p-8">
+      <section className="glass-panel rounded-[2.3rem] p-6 md:p-8">
         <SectionHeading
           eyebrow={messages.about.eyebrow}
           title={messages.about.title}
@@ -24,12 +24,10 @@ export default async function AboutPage() {
         {messages.about.notes.map((note) => (
           <article
             key={note.title}
-            className="rounded-[1.8rem] border border-white/10 bg-[var(--color-panel)] p-6 shadow-[0_20px_70px_rgba(0,0,0,0.22)]"
+            className="glass-panel glass-panel-strong rounded-[2rem] p-6"
           >
-            <p className="text-xs uppercase tracking-[0.35em] text-[var(--color-accent-soft)]">
-              {note.eyebrow}
-            </p>
-            <h2 className="mt-4 font-display text-3xl text-[var(--color-foreground)]">
+            <p className="apple-eyebrow">{note.eyebrow}</p>
+            <h2 className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-[var(--color-foreground)]">
               {note.title}
             </h2>
             <p className="mt-4 text-sm leading-7 text-[var(--color-muted)]">
@@ -41,12 +39,10 @@ export default async function AboutPage() {
 
       <section
         id="privacy"
-        className="rounded-[2rem] border border-white/10 bg-[var(--color-panel)] p-6 shadow-[0_20px_70px_rgba(0,0,0,0.22)] md:p-8"
+        className="glass-panel rounded-[2.3rem] p-6 md:p-8"
       >
-        <p className="text-xs uppercase tracking-[0.35em] text-[var(--color-accent-soft)]">
-          {messages.about.privacyEyebrow}
-        </p>
-        <h2 className="mt-4 font-display text-4xl text-[var(--color-foreground)]">
+        <p className="apple-eyebrow">{messages.about.privacyEyebrow}</p>
+        <h2 className="section-title mt-4 text-[var(--color-foreground)]">
           {messages.about.privacyTitle}
         </h2>
         <p className="mt-4 max-w-3xl text-sm leading-7 text-[var(--color-muted)]">
@@ -56,12 +52,10 @@ export default async function AboutPage() {
 
       <section
         id="disclaimer"
-        className="rounded-[2rem] border border-white/10 bg-[var(--color-panel)] p-6 shadow-[0_20px_70px_rgba(0,0,0,0.22)] md:p-8"
+        className="glass-panel rounded-[2.3rem] p-6 md:p-8"
       >
-        <p className="text-xs uppercase tracking-[0.35em] text-[var(--color-accent-soft)]">
-          {messages.about.disclaimerEyebrow}
-        </p>
-        <h2 className="mt-4 font-display text-4xl text-[var(--color-foreground)]">
+        <p className="apple-eyebrow">{messages.about.disclaimerEyebrow}</p>
+        <h2 className="section-title mt-4 text-[var(--color-foreground)]">
           {messages.about.disclaimerTitle}
         </h2>
         <p className="mt-4 max-w-3xl text-sm leading-7 text-[var(--color-muted)]">

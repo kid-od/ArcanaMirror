@@ -74,7 +74,7 @@ function BackFace({
     <div
       className={`relative aspect-[3/5] overflow-hidden ${
         compact ? 'rounded-[1.2rem]' : 'rounded-[1.45rem]'
-      } border border-[var(--color-accent)]/18 bg-[linear-gradient(180deg,_rgba(12,18,36,0.96),_rgba(27,34,57,0.96))] ${
+      } border border-[rgba(255,255,255,0.12)] bg-[linear-gradient(180deg,_rgba(12,18,36,0.96),_rgba(27,34,57,0.96))] ${
         partial ? 'shadow-[0_18px_50px_rgba(0,0,0,0.22)]' : ''
       }`}
     >
@@ -98,21 +98,21 @@ function BackFace({
         className={`absolute inset-x-0 ${compact ? 'bottom-7 px-3' : 'bottom-10 px-4'} flex flex-col items-center text-center`}
       >
         <p
-          className={`uppercase text-[var(--color-accent-soft)] ${
+          className={`uppercase text-[rgba(217,200,161,0.88)] ${
             compact ? 'text-[9px] tracking-[0.34em]' : 'text-[10px] tracking-[0.42em]'
           }`}
         >
           {label ?? 'Arcana Mirror'}
         </p>
         <p
-          className={`mt-4 font-display text-[var(--color-foreground)] ${
+          className={`mt-4 font-display text-[#f8fafc] ${
             compact ? 'text-[1.7rem] leading-tight' : 'text-3xl'
           }`}
         >
           {partial ? veiledLabel ?? name : name}
         </p>
         <p
-          className={`mt-2 text-[var(--color-muted)] ${
+          className={`mt-2 text-white/62 ${
             compact ? 'text-[11px] leading-5' : 'text-xs leading-6'
           }`}
         >
@@ -154,9 +154,9 @@ export function TarotCardVisual({
 
   return (
     <figure
-      className={`group relative overflow-hidden rounded-[1.8rem] border border-white/12 bg-[var(--color-panel)] ${
+      className={`group glass-panel glass-panel-strong relative overflow-hidden rounded-[2rem] ${
         compactMode ? 'p-2.5' : 'p-3'
-      } shadow-[0_20px_60px_rgba(0,0,0,0.28)] ${className}`}
+      } ${className}`}
     >
       <div
         className={`absolute flex items-center justify-between uppercase text-[var(--color-accent-soft)] ${
@@ -176,7 +176,7 @@ export function TarotCardVisual({
       </div>
 
       {revealMode && imageUrl ? (
-        <div className="overflow-hidden rounded-[1.4rem] border border-white/10 bg-[#0b1021]">
+        <div className="overflow-hidden rounded-[1.55rem] border border-[var(--color-panel-soft-border)] bg-[var(--color-panel-highlight)] shadow-[inset_0_1px_0_var(--color-panel-highlight)]">
           <Image
             src={imageUrl}
             alt={`${name} ${messages.tarotCard.altSuffix}`}
@@ -202,11 +202,11 @@ export function TarotCardVisual({
       )}
 
       {compactMode ? null : (
-        <figcaption className="px-2 pb-2 pt-4">
+        <figcaption className="px-2 pb-2 pt-5">
           <p className="font-display text-2xl text-[var(--color-foreground)]">
             {name}
           </p>
-          <p className="mt-2 text-sm text-[var(--color-muted)]">
+          <p className="mt-3 text-sm leading-7 text-[var(--color-muted)]">
             {caption
               ? caption
               : revealMode

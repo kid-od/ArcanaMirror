@@ -5,6 +5,13 @@ Arcana Mirror 是一个偏向自我观照的塔罗网页应用。它希望把“
 这不是一个强调恐惧、绝对预言或戏剧化宿命的产品。  
 它更像一个用卡牌帮助你整理问题、理解情绪、看见模式的数字空间。
 
+当前网页视觉采用一条新的混合方向：
+
+- 首页保留 Apple 式产品清晰度与大留白，但色彩更接近塔罗的深紫、烟金与羊皮纸暖调
+- 抽牌、结果、卡牌库更偏安静克制的玻璃层级界面
+- 大标题使用更舒展的衬线 display 排版，避免超粗无衬线造成字符粘连
+- 保留 Arcana Mirror 原本的神秘感，但减少厚重、廉价或过度玄学化的装饰
+
 ## 网页功能导览
 
 ### 1. 首页
@@ -64,6 +71,7 @@ Arcana Mirror 是一个偏向自我观照的塔罗网页应用。它希望把“
 4. 在当前页面继续向下进入揭示阶段
 
 这部分不是单纯点击按钮出结果，而是希望把“抽牌”做成一个有节奏的过程。
+当前抽牌区支持横向滚动、滑动或拖拽牌带；纵向滚动仍会继续移动页面，避免仪式交互阻塞正常浏览。
 
 ### 5. 揭示阶段
 
@@ -180,6 +188,7 @@ Arcana Mirror 是一个偏向自我观照的塔罗网页应用。它希望把“
 - 卡牌库
 - 中英文切换
 - 仪式化抽牌流程
+- 塔罗感配色、玻璃层级、仪式化滚动与衬线标题系统
 
 后续可以继续扩展：
 
@@ -233,10 +242,13 @@ docker compose up -d
 默认 PostgreSQL：
 
 - host: `localhost`
-- port: `5432`
+- port: `5433`
 - database: `myapp`
 - user: `postgres`
 - password: `postgres`
+
+为了避免本机已有 PostgreSQL 或其他项目占用 `5432`，仓库默认把容器映射到宿主机 `5433`。
+如果你想改成别的端口，可以在仓库根目录创建 `.env` 并设置 `POSTGRES_PORT=<你的端口>`。
 
 ### 配置环境变量
 
@@ -253,7 +265,7 @@ NEXT_PUBLIC_API_BASE_URL=http://localhost:3001
 复制 `apps/api/.env.example` 为 `apps/api/.env`
 
 ```bash
-DATABASE_URL=postgresql://postgres:postgres@localhost:5432/myapp?schema=public
+DATABASE_URL=postgresql://postgres:postgres@localhost:5433/myapp?schema=public
 CORS_ORIGIN=http://localhost:3000
 JWT_ACCESS_SECRET=replace-with-a-long-random-secret
 ```

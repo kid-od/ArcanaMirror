@@ -9,6 +9,14 @@ This project is a tarot web application with a hybrid product direction:
 
 The goal is to create an immersive but credible tarot experience that feels elegant, emotionally resonant, and easy to use.
 
+Current UI direction:
+- Apple-inspired product clarity and spacing
+- softly luminous glass surfaces instead of heavy fantasy chrome
+- tarot-leaning colors: deep violet, smoky gold, parchment warmth, and moonlit dark surfaces
+- restrained gold and violet accents used as atmosphere, not decoration
+- serif display typography for large titles, with relaxed tracking and line height to avoid visual crowding
+- ritual mood preserved through pacing, motion, scroll behavior, and symbolism rather than clutter
+
 This is a full-stack web project with separated frontend and backend:
 
 - Frontend: Next.js
@@ -81,10 +89,12 @@ Responsibilities:
 - maintain consistency across homepage, draw flow, reading result pages, and card library
 
 Design principles:
-- dark but clean background
+- misty light-to-dark layered background with depth
 - restrained gold / violet accents
+- frosted glass surfaces with soft borders and shadows
 - generous spacing
 - elegant typography
+- readable display typography; avoid ultra-heavy weights, extreme negative tracking, or tight line-height on large headings
 - ritual-like transitions
 - mobile-first layout
 - clear hierarchy in reading results

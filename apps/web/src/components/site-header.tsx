@@ -3,10 +3,12 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useLocale } from '@/src/i18n/locale-provider';
+import { useTheme } from '@/src/theme/theme-provider';
 
 export function SiteHeader() {
   const pathname = usePathname();
   const { locale, setLocale, isSwitching, messages } = useLocale();
+  const { theme, setTheme } = useTheme();
   const links = [
     { href: '/', label: messages.header.links.home },
     { href: '/draw/single', label: messages.header.links.single },
@@ -16,59 +18,82 @@ export function SiteHeader() {
   ];
 
   return (
-    <header className="site-header-glass sticky top-0 z-30 border-b border-white/10 bg-[#090d18]/88">
-      <div className="mx-auto flex min-h-[5.25rem] w-full max-w-6xl items-center justify-between gap-4 px-5 py-4 lg:px-8">
-        <Link href="/" className="group flex items-center gap-3">
-          <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-accent)]/40 bg-[var(--color-panel-strong)] text-sm tracking-[0.35em] text-[var(--color-accent)] transition-transform duration-500 group-hover:-translate-y-0.5">
-            AM
-          </span>
-          <div>
-            <p className="font-display text-2xl text-[var(--color-foreground)]">
-              {messages.header.wordmark}
-            </p>
-            <p className="text-xs uppercase tracking-[0.35em] text-[var(--color-muted)]">
-              {messages.header.tagline}
-            </p>
+    <header className="site-header-glass sticky top-0 z-30">
+      <div className="mx-auto flex w-full max-w-7xl px-5 py-4 sm:px-6 lg:px-8">
+        <div className="glass-panel glass-panel-strong flex min-h-[5rem] w-full flex-wrap items-center justify-between gap-4 rounded-[2rem] px-4 py-3 sm:px-5">
+          <Link href="/" className="group flex items-center gap-3">
+            <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-command-soft)] text-sm font-semibold tracking-[0.2em] text-[var(--color-command-strong)] transition-transform duration-500 group-hover:-translate-y-0.5">
+              AM
+            </span>
+            <div>
+              <p className="text-lg font-semibold tracking-[-0.025em] text-[var(--color-command-strong)] sm:text-xl">
+                {messages.header.wordmark}
+              </p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[var(--color-muted)]">
+                {messages.header.tagline}
+              </p>
+            </div>
+          </Link>
+
+          <div className="flex flex-wrap items-center justify-end gap-3">
+            <nav className="hidden items-center gap-2 rounded-full bg-[var(--color-surface-low)] p-1 md:flex">
+              {links.map((link) => {
+                const active =
+                  link.href === '/'
+                    ? pathname === link.href
+                    : pathname.startsWith(link.href);
+
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    data-active={active}
+                    className="apple-chip rounded-full px-4 py-2 text-sm"
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+            </nav>
+
+            <div
+              aria-label={messages.header.themeLabel}
+              className="flex items-center gap-1 rounded-full bg-[var(--color-surface-low)] p-1"
+            >
+              <button
+                type="button"
+                data-active={theme === 'light'}
+                aria-pressed={theme === 'light'}
+                onClick={() => setTheme('light')}
+                className="apple-chip rounded-full px-3 py-2 text-sm"
+              >
+                {messages.header.themeLight}
+              </button>
+              <button
+                type="button"
+                data-active={theme === 'dark'}
+                aria-pressed={theme === 'dark'}
+                onClick={() => setTheme('dark')}
+                className="apple-chip rounded-full px-3 py-2 text-sm"
+              >
+                {messages.header.themeDark}
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setLocale(locale === 'zh' ? 'en' : 'zh')}
+              disabled={isSwitching}
+              aria-label={messages.header.localeLabel}
+              className="apple-button-secondary inline-flex min-w-[4.5rem] justify-center rounded-full px-4 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {messages.header.localeButton}
+            </button>
           </div>
-        </Link>
-
-        <div className="flex items-center gap-3">
-          <nav className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/5 p-1 md:flex">
-            {links.map((link) => {
-              const active =
-                link.href === '/'
-                  ? pathname === link.href
-                  : pathname.startsWith(link.href);
-
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`rounded-full px-4 py-2 text-sm transition-colors ${
-                    active
-                      ? 'bg-[var(--color-panel-strong)] text-[var(--color-foreground)]'
-                      : 'text-[var(--color-muted)] hover:text-[var(--color-foreground)]'
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          <button
-            type="button"
-            onClick={() => setLocale(locale === 'zh' ? 'en' : 'zh')}
-            disabled={isSwitching}
-            aria-label={messages.header.localeLabel}
-            className="inline-flex min-w-[4.5rem] justify-center rounded-full border border-[var(--color-accent)]/35 bg-white/5 px-4 py-2 text-sm text-[var(--color-foreground)] transition-colors hover:bg-white/8 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {messages.header.localeButton}
-          </button>
         </div>
       </div>
 
-      <div className="mx-auto flex w-full max-w-6xl gap-2 overflow-x-auto px-5 pb-3 md:hidden lg:px-8">
+      <div className="mobile-nav-ribbon mx-auto flex w-full max-w-7xl gap-2 overflow-x-auto px-5 pb-3 sm:px-6 md:hidden lg:px-8">
         {links.map((link) => {
           const active =
             link.href === '/'
@@ -79,11 +104,8 @@ export function SiteHeader() {
             <Link
               key={link.href}
               href={link.href}
-              className={`shrink-0 rounded-full border px-4 py-2 text-sm transition-colors ${
-                active
-                  ? 'border-transparent bg-[var(--color-panel-strong)] text-[var(--color-foreground)]'
-                  : 'border-white/10 text-[var(--color-muted)]'
-              }`}
+              data-active={active}
+              className="apple-chip shrink-0 rounded-full px-4 py-2 text-sm"
             >
               {link.label}
             </Link>
