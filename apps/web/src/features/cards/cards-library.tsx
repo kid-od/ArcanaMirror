@@ -35,8 +35,8 @@ export function CardsLibrary({ cards, filters }: CardsLibraryProps) {
   }, [activeFilter, cards, deferredQuery]);
 
   return (
-    <div className="space-y-10">
-      <section className="rounded-[2rem] border border-white/10 bg-[var(--color-panel)] p-6 shadow-[0_20px_70px_rgba(0,0,0,0.24)] md:p-8">
+    <div className="space-y-12">
+      <section className="glass-panel-soft rounded-[2.3rem] p-6 md:p-8">
         <SectionHeading
           eyebrow={messages.cards.headingEyebrow}
           title={messages.cards.headingTitle}
@@ -50,7 +50,7 @@ export function CardsLibrary({ cards, filters }: CardsLibraryProps) {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={messages.cards.searchPlaceholder}
-              className="w-full rounded-full border border-white/10 bg-[#0c1224] px-5 py-3 text-sm text-[var(--color-foreground)] outline-none transition-colors placeholder:text-[rgba(224,214,198,0.45)] focus:border-[var(--color-accent)]/35"
+              className="apple-input w-full rounded-full px-5 py-3 text-sm"
             />
           </label>
 
@@ -63,11 +63,8 @@ export function CardsLibrary({ cards, filters }: CardsLibraryProps) {
                   key={filter.id}
                   type="button"
                   onClick={() => setActiveFilter(filter.id)}
-                  className={`rounded-full px-4 py-2 text-sm transition-colors ${
-                    active
-                      ? 'bg-[var(--color-panel-strong)] text-[var(--color-foreground)]'
-                      : 'border border-white/10 text-[var(--color-muted)] hover:text-[var(--color-foreground)]'
-                  }`}
+                  data-active={active}
+                  className="apple-chip rounded-full px-4 py-2 text-sm"
                 >
                   {filter.label}
                 </button>
@@ -89,7 +86,7 @@ export function CardsLibrary({ cards, filters }: CardsLibraryProps) {
             <Link
               key={card.id}
               href={`/cards/${card.slug}`}
-              className="flex h-full flex-col gap-4 transition-transform hover:-translate-y-1"
+              className="interactive-surface flex h-full flex-col gap-5 rounded-[2rem] bg-[var(--color-surface-lowest)] p-4 shadow-[var(--shadow-soft)]"
             >
               <TarotCardVisual
                 locale={locale}
@@ -97,10 +94,14 @@ export function CardsLibrary({ cards, filters }: CardsLibraryProps) {
                 imageUrl={card.imageUrl}
                 arcana={card.arcana}
                 suit={card.suit}
+                details="compact"
                 className="w-full shrink-0"
               />
-              <div className="px-1">
-                <p className="text-sm leading-7 text-[var(--color-muted)]">
+              <div className="px-2 pb-2">
+                <p className="font-display text-2xl text-[var(--color-foreground)]">
+                  {card.name}
+                </p>
+                <p className="mt-3 text-sm leading-8 text-[var(--color-muted)]">
                   {card.description}
                 </p>
               </div>

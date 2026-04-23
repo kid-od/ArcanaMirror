@@ -11,13 +11,11 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <div className="max-w-3xl">
-      <p className="text-xs uppercase tracking-[0.35em] text-[var(--color-accent-soft)]">
-        {eyebrow}
-      </p>
-      <h2 className="mt-4 font-display text-4xl leading-none text-[var(--color-foreground)] md:text-5xl">
+      <p className="apple-eyebrow">{eyebrow}</p>
+      <h2 className="section-title mt-4 text-[var(--color-foreground)]">
         {title}
       </h2>
-      <p className="mt-4 text-base leading-8 text-[var(--color-muted)]">
+      <p className="mt-5 text-base leading-8 text-[var(--color-muted)] md:text-[1.05rem]">
         {description}
       </p>
     </div>

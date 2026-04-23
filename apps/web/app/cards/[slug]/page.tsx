@@ -77,35 +77,36 @@ export default async function CardDetailPage({ params }: CardDetailPageProps) {
   const card = result.card;
 
   return (
-    <div className="space-y-10">
-      <section className="grid gap-8 rounded-[2rem] border border-white/10 bg-[var(--color-panel)] p-6 shadow-[0_20px_70px_rgba(0,0,0,0.24)] md:p-8 lg:grid-cols-[0.8fr_1.2fr]">
+    <div className="space-y-12">
+      <section className="glass-panel-soft grid gap-8 rounded-[2.3rem] p-6 md:p-8 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:items-start">
         <TarotCardVisual
           locale={locale}
           name={card.name}
           imageUrl={card.imageUrl}
           arcana={card.arcana}
           suit={card.suit}
-          className="max-w-md"
+          details="compact"
+          className="mx-auto w-full max-w-md"
         />
 
-        <div>
-          <p className="text-xs uppercase tracking-[0.35em] text-[var(--color-accent-soft)]">
+        <div className="min-w-0">
+          <p className="apple-eyebrow">
             {card.arcana === 'major'
               ? messages.cards.majorArcana
               : `${getSuitLabel(card.suit, locale)} ${messages.cards.suitSuffix}`}
           </p>
-          <h1 className="mt-4 font-display text-5xl text-[var(--color-foreground)]">
+          <h1 className="section-title mt-4 text-[var(--color-foreground)]">
             {card.name}
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-8 text-[var(--color-muted)]">
+          <p className="mt-5 max-w-2xl text-base leading-8 text-[var(--color-muted)]">
             {card.description}
           </p>
 
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-wrap gap-3">
             {card.keywords.map((keyword) => (
               <span
                 key={keyword}
-                className="rounded-full border border-white/10 px-4 py-2 text-xs uppercase tracking-[0.28em] text-[var(--color-muted)]"
+                className="apple-chip rounded-full px-4 py-2 text-xs uppercase tracking-[0.28em]"
               >
                 {keyword}
               </span>
@@ -115,19 +116,15 @@ export default async function CardDetailPage({ params }: CardDetailPageProps) {
       </section>
 
       <section className="grid gap-6 lg:grid-cols-2">
-        <article className="rounded-[1.8rem] border border-white/10 bg-[var(--color-panel)] p-6 shadow-[0_20px_70px_rgba(0,0,0,0.22)]">
-          <p className="text-xs uppercase tracking-[0.35em] text-[var(--color-accent-soft)]">
-            {messages.cards.upright}
-          </p>
+        <article className="rounded-[2rem] bg-[var(--color-surface-lowest)] p-6 shadow-[var(--shadow-soft)]">
+          <p className="apple-eyebrow">{messages.cards.upright}</p>
           <p className="mt-4 text-sm leading-8 text-[var(--color-muted)]">
             {card.uprightMeaning}
           </p>
         </article>
 
-        <article className="rounded-[1.8rem] border border-white/10 bg-[var(--color-panel)] p-6 shadow-[0_20px_70px_rgba(0,0,0,0.22)]">
-          <p className="text-xs uppercase tracking-[0.35em] text-[var(--color-accent-soft)]">
-            {messages.cards.reversed}
-          </p>
+        <article className="rounded-[2rem] bg-[var(--color-surface-lowest)] p-6 shadow-[var(--shadow-soft)]">
+          <p className="apple-eyebrow">{messages.cards.reversed}</p>
           <p className="mt-4 text-sm leading-8 text-[var(--color-muted)]">
             {card.reversedMeaning}
           </p>
@@ -135,28 +132,22 @@ export default async function CardDetailPage({ params }: CardDetailPageProps) {
       </section>
 
       <section className="grid gap-6 lg:grid-cols-3">
-        <article className="rounded-[1.8rem] border border-white/10 bg-[var(--color-panel)] p-6 shadow-[0_20px_70px_rgba(0,0,0,0.22)]">
-          <p className="text-xs uppercase tracking-[0.35em] text-[var(--color-accent-soft)]">
-            {messages.cards.emotionalMeaning}
-          </p>
-          <p className="mt-4 text-sm leading-8 text-[var(--color-muted)]">
+        <article className="glass-panel-dark rounded-[2rem] p-6">
+          <p className="apple-eyebrow">{messages.cards.emotionalMeaning}</p>
+          <p className="mt-4 text-sm leading-8 text-white/78">
             {card.emotionalMeaning}
           </p>
         </article>
 
-        <article className="rounded-[1.8rem] border border-white/10 bg-[var(--color-panel)] p-6 shadow-[0_20px_70px_rgba(0,0,0,0.22)]">
-          <p className="text-xs uppercase tracking-[0.35em] text-[var(--color-accent-soft)]">
-            {messages.cards.relationshipMeaning}
-          </p>
+        <article className="rounded-[2rem] bg-[var(--color-surface-lowest)] p-6 shadow-[var(--shadow-soft)]">
+          <p className="apple-eyebrow">{messages.cards.relationshipMeaning}</p>
           <p className="mt-4 text-sm leading-8 text-[var(--color-muted)]">
             {card.relationshipMeaning}
           </p>
         </article>
 
-        <article className="rounded-[1.8rem] border border-white/10 bg-[var(--color-panel)] p-6 shadow-[0_20px_70px_rgba(0,0,0,0.22)]">
-          <p className="text-xs uppercase tracking-[0.35em] text-[var(--color-accent-soft)]">
-            {messages.cards.careerMeaning}
-          </p>
+        <article className="rounded-[2rem] bg-[var(--color-surface-lowest)] p-6 shadow-[var(--shadow-soft)]">
+          <p className="apple-eyebrow">{messages.cards.careerMeaning}</p>
           <p className="mt-4 text-sm leading-8 text-[var(--color-muted)]">
             {card.careerMeaning}
           </p>

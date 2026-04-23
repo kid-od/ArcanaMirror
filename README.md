@@ -11,6 +11,13 @@ Arcana Mirror 是一个以“象征性反思”而不是“宿命式预言”为
 - 前后端分离的 REST API
 - PostgreSQL + Prisma 持久化阅读结果
 
+当前网页视觉采用一条新的混合方向：
+
+- 首页保留 Apple 式产品清晰度与大留白，但色彩更接近塔罗的深紫、烟金与羊皮纸暖调
+- 抽牌、结果、卡牌库更偏安静克制的玻璃层级界面
+- 大标题使用更舒展的衬线 display 排版，避免超粗无衬线造成字符粘连
+- 保留 Arcana Mirror 原本的神秘感，但减少厚重、廉价或过度玄学化的装饰
+
 ## 当前体验
 
 - 首页负责建立产品气质，并引导进入单张牌或三张牌阅读。
@@ -22,6 +29,7 @@ Arcana Mirror 是一个以“象征性反思”而不是“宿命式预言”为
 - 单张牌流程中，捏合一次选牌，牌面翻开后再捏合一次进入完整阅读。
 - 三张牌流程中，捏合一次只选出一张牌；三张都翻开之后，才允许再次捏合进入完整阅读。
 - 如果摄像头不支持、权限被拒、初始化失败或长时间丢手，流程会自动回退到原有的拖拽 / 滚轮 / 点击卷轴，不阻断阅读。
+- fallback 卷轴支持横向滚动、滑动或拖拽选牌；纵向滚动仍继续移动页面，避免仪式交互阻塞正常浏览。
 
 ## 产品原则
 
@@ -123,10 +131,13 @@ docker compose up -d
 默认 PostgreSQL 配置：
 
 - host: `localhost`
-- port: `5432`
+- port: `5433`
 - database: `myapp`
 - user: `postgres`
 - password: `postgres`
+
+为了避免本机已有 PostgreSQL 或其他项目占用 `5432`，仓库默认把容器映射到宿主机 `5433`。
+如果你想改成别的端口，可以在仓库根目录创建 `.env` 并设置 `POSTGRES_PORT=<你的端口>`。
 
 ### 配置环境变量
 
@@ -143,7 +154,7 @@ NEXT_PUBLIC_API_BASE_URL=http://localhost:3001
 复制 `apps/api/.env.example` 为 `apps/api/.env`
 
 ```bash
-DATABASE_URL=postgresql://postgres:postgres@localhost:5432/myapp?schema=public
+DATABASE_URL=postgresql://postgres:postgres@localhost:5433/myapp?schema=public
 CORS_ORIGIN=http://localhost:3000
 JWT_ACCESS_SECRET=replace-with-a-long-random-secret
 ```

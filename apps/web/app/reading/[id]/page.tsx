@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { StatePanel } from '@/src/components/state-panel';
 import { TarotCardVisual } from '@/src/components/tarot-card-visual';
 import { ApiError, getReading, ThreeCardInterpretation } from '@/src/lib/tarot-api';
@@ -86,27 +87,21 @@ export default async function ReadingPage({ params }: ReadingPageProps) {
     : reading.interpretation;
 
   return (
-    <div className="space-y-10">
-      <section className="rounded-[2rem] border border-white/10 bg-[var(--color-panel)] p-6 shadow-[0_20px_70px_rgba(0,0,0,0.24)] md:p-8">
-        <p className="text-xs uppercase tracking-[0.35em] text-[var(--color-accent-soft)]">
-          {messages.reading.resultEyebrow}
-        </p>
-        <h1 className="mt-4 font-display text-5xl text-[var(--color-foreground)]">
+    <div className="space-y-12">
+      <section className="glass-panel-soft rounded-[2.3rem] p-6 md:p-8">
+        <p className="apple-eyebrow">{messages.reading.resultEyebrow}</p>
+        <h1 className="section-title mt-4 text-[var(--color-foreground)]">
           {reading.spreadType === 'single'
             ? messages.reading.singleTitle
             : messages.reading.threeTitle}
         </h1>
         <div className="mt-6 grid gap-4 text-sm text-[var(--color-muted)] md:grid-cols-3">
           <div>
-            <p className="text-xs uppercase tracking-[0.28em] text-[var(--color-accent-soft)]">
-              {messages.reading.question}
-            </p>
+            <p className="apple-eyebrow">{messages.reading.question}</p>
             <p className="mt-2 leading-7">{reading.question}</p>
           </div>
           <div>
-            <p className="text-xs uppercase tracking-[0.28em] text-[var(--color-accent-soft)]">
-              {messages.reading.spread}
-            </p>
+            <p className="apple-eyebrow">{messages.reading.spread}</p>
             <p className="mt-2 leading-7">
               {reading.spreadType === 'single'
                 ? messages.reading.spreadSingle
@@ -114,9 +109,7 @@ export default async function ReadingPage({ params }: ReadingPageProps) {
             </p>
           </div>
           <div>
-            <p className="text-xs uppercase tracking-[0.28em] text-[var(--color-accent-soft)]">
-              {messages.reading.timestamp}
-            </p>
+            <p className="apple-eyebrow">{messages.reading.timestamp}</p>
             <p className="mt-2 leading-7">
               {formatReadingTime(reading.createdAt, locale)}
             </p>
@@ -126,25 +119,27 @@ export default async function ReadingPage({ params }: ReadingPageProps) {
 
       {singleCardInterpretation ? (
         <>
-          <section className="rounded-[1.8rem] border border-white/10 bg-[var(--color-panel)] p-5 shadow-[0_20px_70px_rgba(0,0,0,0.22)] lg:p-6">
+          <section className="glass-panel-soft rounded-[2.1rem] p-5 lg:p-6">
             <div className="grid gap-8 lg:grid-cols-[minmax(19rem,0.72fr)_minmax(0,1.28fr)] lg:items-start">
               <div>
-                <p className="text-xs uppercase tracking-[0.35em] text-[var(--color-accent-soft)]">
-                  {messages.reading.singleCardEyebrow}
-                </p>
-                <div className="mt-4 rounded-[1.6rem] border border-white/10 bg-black/10 p-4">
-                  <p className="text-xs uppercase tracking-[0.28em] text-[var(--color-accent-soft)]">
-                    {reading.cards[0].positionLabel}
-                  </p>
-                  <TarotCardVisual
-                    locale={locale}
-                    name={reading.cards[0].name}
-                    imageUrl={reading.cards[0].imageUrl}
-                    arcana={reading.cards[0].arcana}
-                    suit={reading.cards[0].suit}
-                    orientation={reading.cards[0].orientation}
-                    className="mt-4 mx-auto w-full max-w-md"
-                  />
+                <p className="apple-eyebrow">{messages.reading.singleCardEyebrow}</p>
+                <div className="glass-panel-soft mt-4 rounded-[1.8rem] p-4">
+                  <p className="apple-eyebrow">{reading.cards[0].positionLabel}</p>
+                  <Link
+                    href={`/cards/${reading.cards[0].slug}`}
+                    className="interactive-surface mt-4 block rounded-[2rem]"
+                  >
+                    <TarotCardVisual
+                      locale={locale}
+                      name={reading.cards[0].name}
+                      imageUrl={reading.cards[0].imageUrl}
+                      arcana={reading.cards[0].arcana}
+                      suit={reading.cards[0].suit}
+                      orientation={reading.cards[0].orientation}
+                      details="compact"
+                      className="mx-auto w-full max-w-md"
+                    />
+                  </Link>
                   <div className="mt-5">
                     <h2 className="font-display text-4xl text-[var(--color-foreground)]">
                       {reading.cards[0].name}
@@ -161,26 +156,22 @@ export default async function ReadingPage({ params }: ReadingPageProps) {
                   {reading.cards[0].keywords.slice(0, 5).map((keyword) => (
                     <span
                       key={keyword}
-                      className="rounded-full border border-white/10 px-3 py-1 text-[11px] uppercase tracking-[0.22em] text-[var(--color-muted)]"
+                      className="apple-chip rounded-full px-3 py-1 text-[11px] uppercase tracking-[0.22em]"
                     >
                       {keyword}
                     </span>
                   ))}
                 </div>
 
-                <article className="rounded-[1.4rem] border border-white/10 bg-black/15 p-5">
-                  <p className="text-xs uppercase tracking-[0.28em] text-[var(--color-accent-soft)]">
-                    {messages.reading.contextEyebrow}
-                  </p>
+                <article className="glass-panel-soft rounded-[1.6rem] p-5">
+                  <p className="apple-eyebrow">{messages.reading.contextEyebrow}</p>
                   <p className="mt-4 text-sm leading-8 text-[var(--color-muted)]">
                     {reading.cards[0].context}
                   </p>
                 </article>
 
-                <article className="rounded-[1.4rem] border border-white/10 bg-black/15 p-5">
-                  <p className="text-xs uppercase tracking-[0.28em] text-[var(--color-accent-soft)]">
-                    {messages.reading.meaningEyebrow}
-                  </p>
+                <article className="glass-panel-soft rounded-[1.6rem] p-5">
+                  <p className="apple-eyebrow">{messages.reading.meaningEyebrow}</p>
                   <p className="mt-4 text-sm leading-8 text-[var(--color-muted)]">
                     {reading.cards[0].meaning}
                   </p>
@@ -190,24 +181,20 @@ export default async function ReadingPage({ params }: ReadingPageProps) {
           </section>
 
           <section className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-            <article className="rounded-[2rem] border border-white/10 bg-[var(--color-panel)] p-6 shadow-[0_20px_70px_rgba(0,0,0,0.22)]">
-              <p className="text-xs uppercase tracking-[0.35em] text-[var(--color-accent-soft)]">
-                {messages.reading.combinedEyebrow}
-              </p>
-              <h2 className="mt-4 font-display text-4xl text-[var(--color-foreground)]">
+            <article className="glass-panel-dark rounded-[2rem] p-6">
+              <p className="apple-eyebrow">{messages.reading.combinedEyebrow}</p>
+              <h2 className="section-title mt-4 text-white">
                 {messages.reading.combinedTitle}
               </h2>
-              <div className="mt-6 space-y-5 text-sm leading-8 text-[var(--color-muted)]">
+              <div className="mt-6 space-y-5 text-sm leading-8 text-white/78">
                 <p>{singleCardInterpretation.deeperReading}</p>
                 <p>{singleCardInterpretation.guidance}</p>
               </div>
             </article>
 
-            <article className="rounded-[2rem] border border-white/10 bg-[var(--color-panel)] p-6 shadow-[0_20px_70px_rgba(0,0,0,0.22)]">
-              <p className="text-xs uppercase tracking-[0.35em] text-[var(--color-accent-soft)]">
-                {messages.reading.reflectionEyebrow}
-              </p>
-              <h2 className="mt-4 font-display text-4xl text-[var(--color-foreground)]">
+            <article className="glass-panel glass-panel-strong rounded-[2rem] p-6">
+              <p className="apple-eyebrow">{messages.reading.reflectionEyebrow}</p>
+              <h2 className="section-title mt-4 text-[var(--color-foreground)]">
                 {messages.reading.reflectionTitle}
               </h2>
               <p className="mt-6 text-sm leading-8 text-[var(--color-muted)]">
@@ -224,39 +211,46 @@ export default async function ReadingPage({ params }: ReadingPageProps) {
             {reading.cards.map((card) => (
               <article
                 key={`${card.slug}-${card.position}`}
-                className="rounded-[1.8rem] border border-white/10 bg-[var(--color-panel)] p-5 shadow-[0_20px_70px_rgba(0,0,0,0.22)]"
+                className="rounded-[2rem] bg-[var(--color-surface-lowest)] p-5 shadow-[var(--shadow-soft)]"
               >
                 <div>
-                  <p className="text-xs uppercase tracking-[0.35em] text-[var(--color-accent-soft)]">
-                    {card.positionLabel}
-                  </p>
-                  <TarotCardVisual
-                    locale={locale}
-                    name={card.name}
-                    imageUrl={card.imageUrl}
-                    arcana={card.arcana}
-                    suit={card.suit}
-                    orientation={card.orientation}
-                    className="mt-4 mx-auto w-full max-w-md"
-                  />
+                  <p className="apple-eyebrow">{card.positionLabel}</p>
+                  <Link
+                    href={`/cards/${card.slug}`}
+                    className="interactive-surface mt-4 block rounded-[2rem]"
+                  >
+                    <TarotCardVisual
+                      locale={locale}
+                      name={card.name}
+                      imageUrl={card.imageUrl}
+                      arcana={card.arcana}
+                      suit={card.suit}
+                      orientation={card.orientation}
+                      details="compact"
+                      className="mx-auto w-full max-w-md"
+                    />
+                  </Link>
                 </div>
 
                 <div className="mt-5">
-                  <div className="flex flex-wrap gap-2">
-                    <span className="rounded-full border border-[var(--color-accent)]/22 bg-black/10 px-3 py-1 text-[11px] uppercase tracking-[0.24em] text-[var(--color-accent-soft)]">
+                  <h2 className="font-display text-3xl text-[var(--color-foreground)]">
+                    {card.name}
+                  </h2>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <span className="rounded-full border border-[var(--color-border-soft)] bg-[var(--color-button-secondary-bg)] px-3 py-1 text-[11px] uppercase tracking-[0.24em] text-[var(--color-accent-soft)]">
                       {getOrientationLabel(card.orientation, locale)}
                     </span>
                     {card.keywords.slice(0, 4).map((keyword) => (
                       <span
                         key={keyword}
-                        className="rounded-full border border-white/10 px-3 py-1 text-[11px] uppercase tracking-[0.22em] text-[var(--color-muted)]"
+                        className="apple-chip rounded-full px-3 py-1 text-[11px] uppercase tracking-[0.22em]"
                       >
                         {keyword}
                       </span>
                     ))}
                   </div>
 
-                  <div className="mt-5 space-y-4 text-sm leading-7 text-[var(--color-muted)]">
+                  <div className="mt-5 space-y-4 text-sm leading-8 text-[var(--color-muted)]">
                     <p>{card.context}</p>
                     <p>{card.meaning}</p>
                   </div>
@@ -266,25 +260,21 @@ export default async function ReadingPage({ params }: ReadingPageProps) {
           </section>
 
           <section className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-            <article className="rounded-[2rem] border border-white/10 bg-[var(--color-panel)] p-6 shadow-[0_20px_70px_rgba(0,0,0,0.22)]">
-              <p className="text-xs uppercase tracking-[0.35em] text-[var(--color-accent-soft)]">
-                {messages.reading.combinedEyebrow}
-              </p>
-              <h2 className="mt-4 font-display text-4xl text-[var(--color-foreground)]">
+            <article className="glass-panel-dark rounded-[2rem] p-6">
+              <p className="apple-eyebrow">{messages.reading.combinedEyebrow}</p>
+              <h2 className="section-title mt-4 text-white">
                 {messages.reading.combinedTitle}
               </h2>
-              <div className="mt-6 space-y-5 text-sm leading-8 text-[var(--color-muted)]">
+              <div className="mt-6 space-y-5 text-sm leading-8 text-white/78">
                 <p>{threeCardInterpretation.deeperReading}</p>
                 <p>{threeCardInterpretation.tensionOrTransition}</p>
                 <p>{threeCardInterpretation.guidance}</p>
               </div>
             </article>
 
-            <article className="rounded-[2rem] border border-white/10 bg-[var(--color-panel)] p-6 shadow-[0_20px_70px_rgba(0,0,0,0.22)]">
-              <p className="text-xs uppercase tracking-[0.35em] text-[var(--color-accent-soft)]">
-                {messages.reading.reflectionEyebrow}
-              </p>
-              <h2 className="mt-4 font-display text-4xl text-[var(--color-foreground)]">
+            <article className="glass-panel glass-panel-strong rounded-[2rem] p-6">
+              <p className="apple-eyebrow">{messages.reading.reflectionEyebrow}</p>
+              <h2 className="section-title mt-4 text-[var(--color-foreground)]">
                 {messages.reading.reflectionTitle}
               </h2>
               <p className="mt-6 text-sm leading-8 text-[var(--color-muted)]">
@@ -293,19 +283,15 @@ export default async function ReadingPage({ params }: ReadingPageProps) {
             </article>
           </section>
 
-          <section className="rounded-[2rem] border border-white/10 bg-[var(--color-panel)] p-6 shadow-[0_20px_70px_rgba(0,0,0,0.22)] md:p-8">
-            <p className="text-xs uppercase tracking-[0.35em] text-[var(--color-accent-soft)]">
-              {messages.reading.positionEyebrow}
-            </p>
+          <section className="glass-panel-soft rounded-[2.3rem] p-6 md:p-8">
+            <p className="apple-eyebrow">{messages.reading.positionEyebrow}</p>
             <div className="mt-6 grid gap-5 md:grid-cols-3">
               {threeCardInterpretation.positionInsights.map((insight) => (
                 <article
                   key={insight.position}
-                  className="rounded-[1.5rem] border border-white/10 bg-black/15 p-5"
+                  className="glass-panel-soft rounded-[1.7rem] p-5"
                 >
-                  <p className="text-xs uppercase tracking-[0.28em] text-[var(--color-accent-soft)]">
-                    {insight.title}
-                  </p>
+                  <p className="apple-eyebrow">{insight.title}</p>
                   <p className="mt-3 text-sm leading-7 text-[var(--color-muted)]">
                     {insight.summary}
                   </p>

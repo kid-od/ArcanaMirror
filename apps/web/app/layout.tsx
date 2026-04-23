@@ -4,6 +4,8 @@ import { SiteFrame } from '@/src/components/site-frame';
 import { LocaleProvider } from '@/src/i18n/locale-provider';
 import { getRequestLocale } from '@/src/i18n/locale';
 import { toDocumentLang } from '@/src/i18n/shared';
+import { ThemeProvider } from '@/src/theme/theme-provider';
+import { getRequestTheme } from '@/src/theme/theme';
 
 export const metadata: Metadata = {
   title: {
@@ -11,7 +13,7 @@ export const metadata: Metadata = {
     template: '%s | Arcana Mirror',
   },
   description:
-    'Arcana Mirror is a reflective tarot experience with a ritual-like flow, calm symbolism, and emotionally supportive interpretation. Arcana Mirror 是一款带有仪式感流程与温和解读的反思式塔罗体验。',
+    'Arcana Mirror is a quiet tarot experience for honest questions, ritual-paced drawing, and grounded symbolic interpretation. Arcana Mirror 用仪式化抽牌与有边界的象征解读，陪你更诚实地看见问题。',
 };
 
 export default async function RootLayout({
@@ -20,13 +22,22 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const locale = await getRequestLocale();
+  const theme = await getRequestTheme();
 
   return (
-    <html lang={toDocumentLang(locale)} className="h-full antialiased">
+    <html
+      lang={toDocumentLang(locale)}
+      data-theme={theme}
+      className="h-full antialiased"
+      suppressHydrationWarning
+      style={{ colorScheme: theme }}
+    >
       <body className="min-h-full">
-        <LocaleProvider key={locale} initialLocale={locale}>
-          <SiteFrame>{children}</SiteFrame>
-        </LocaleProvider>
+        <ThemeProvider initialTheme={theme}>
+          <LocaleProvider key={locale} initialLocale={locale}>
+            <SiteFrame>{children}</SiteFrame>
+          </LocaleProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

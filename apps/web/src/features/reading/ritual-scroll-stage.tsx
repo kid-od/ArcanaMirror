@@ -140,15 +140,6 @@ function DeckBack({
   const messages = getMessages(locale);
   const focusScale = distance === 0 ? 1 : distance === 1 ? 0.94 : distance === 2 ? 0.84 : 0.74;
   const focusOpacity = distance === 0 ? 1 : distance === 1 ? 0.78 : distance === 2 ? 0.48 : 0.22;
-  const focusBlur = simplifiedMotion
-    ? 'blur(0px)'
-    : distance === 0
-      ? 'blur(0px)'
-      : distance === 1
-        ? 'blur(0.9px)'
-        : distance === 2
-          ? 'blur(2px)'
-          : 'blur(4px)';
   const accentClass =
     card.accent === 'gold'
       ? 'from-[rgba(200,169,94,0.28)]'
@@ -171,7 +162,6 @@ function DeckBack({
         y: selected ? -42 : card.lift,
         opacity: selected ? 0.16 : focusOpacity,
         scale: selected ? 0.86 : focusScale,
-        filter: simplifiedMotion ? 'none' : selected ? 'blur(2px)' : focusBlur,
       }}
       transition={{
         duration: simplifiedMotion ? 0 : 0.34,
@@ -191,7 +181,7 @@ function DeckBack({
       className="group relative block aspect-[3/5] w-[4.6rem] rounded-[1rem] bg-transparent p-0 text-left disabled:cursor-default sm:w-[5rem] lg:w-[5.4rem]"
     >
       <span className="sr-only">{card.name}</span>
-      <div className="relative h-full overflow-hidden rounded-[1rem] border border-white/10 bg-[linear-gradient(180deg,_rgba(10,14,26,0.98),_rgba(23,30,51,0.98))] shadow-[0_16px_34px_rgba(0,0,0,0.24)]">
+      <div className="relative h-full overflow-hidden rounded-[1rem] border border-[rgba(255,255,255,0.16)] bg-[linear-gradient(180deg,_rgba(10,14,26,0.98),_rgba(23,30,51,0.98))] shadow-[0_16px_34px_rgba(15,23,42,0.2)]">
         <div className={`absolute inset-0 bg-gradient-to-b ${accentClass} to-transparent opacity-80`} />
         <div className="absolute inset-[0.42rem] rounded-[0.8rem] border border-dashed border-[var(--color-accent)]/16" />
         <div className="absolute inset-x-0 top-[11%] flex justify-center gap-4 text-[7px] text-[var(--color-accent-soft)]/70">
@@ -213,7 +203,7 @@ function DeckBack({
           <p className="text-[7px] uppercase tracking-[0.32em] text-[var(--color-accent-soft)]">
             {messages.ritualStage.deck.brand}
           </p>
-          <p className="mt-1.5 font-display text-[1rem] leading-tight text-[var(--color-foreground)]">
+          <p className="mt-1.5 font-display text-[1rem] leading-tight text-white">
             {selected
               ? messages.ritualStage.trayDrawn
               : distance === 0
@@ -245,13 +235,11 @@ function SelectedTrayCard({
   const messages = getMessages(locale);
 
   return (
-    <div className="rounded-[1rem] border border-white/10 bg-[rgba(8,12,24,0.56)] p-3">
-      <p className="text-[10px] uppercase tracking-[0.3em] text-[var(--color-accent-soft)]">
-        {label}
-      </p>
+    <div className="glass-panel-soft rounded-[1.15rem] p-3">
+      <p className="apple-eyebrow text-[10px]">{label}</p>
       <div className="mt-3 flex min-h-[5.9rem] items-center justify-center">
         {filled ? (
-          <div className="relative aspect-[3/5] w-[4.3rem] overflow-hidden rounded-[0.9rem] border border-[var(--color-accent)]/20 bg-[linear-gradient(180deg,_rgba(12,18,36,0.96),_rgba(27,34,57,0.96))] shadow-[0_14px_30px_rgba(0,0,0,0.22)]">
+          <div className="relative aspect-[3/5] w-[4.3rem] overflow-hidden rounded-[0.9rem] border border-[rgba(255,255,255,0.16)] bg-[linear-gradient(180deg,_rgba(12,18,36,0.96),_rgba(27,34,57,0.96))] shadow-[0_14px_30px_rgba(15,23,42,0.18)]">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(143,120,214,0.16),_transparent_44%),radial-gradient(circle_at_bottom,_rgba(200,169,94,0.14),_transparent_52%)]" />
             <div className="absolute inset-[0.4rem] rounded-[0.7rem] border border-dashed border-[var(--color-accent)]/16" />
             <div className="absolute inset-x-0 top-[31%] flex justify-center">
@@ -264,13 +252,13 @@ function SelectedTrayCard({
               <p className="text-[7px] uppercase tracking-[0.28em] text-[var(--color-accent-soft)]">
                 {messages.ritualStage.traySelected}
               </p>
-              <p className="mt-1 font-display text-[0.86rem] text-[var(--color-foreground)]">
+              <p className="mt-1 font-display text-[0.86rem] text-white">
                 {messages.ritualStage.trayDrawn}
               </p>
             </div>
           </div>
         ) : (
-          <div className="flex h-full min-h-[5.9rem] w-full items-center justify-center rounded-[0.9rem] border border-dashed border-white/10 bg-black/10 text-center text-[10px] uppercase tracking-[0.26em] text-[var(--color-muted)]">
+          <div className="flex h-full min-h-[5.9rem] w-full items-center justify-center rounded-[0.9rem] border border-dashed border-[var(--color-border-soft)] bg-[var(--color-reel-bg)] text-center text-[10px] uppercase tracking-[0.26em] text-[var(--color-muted)]">
             {messages.ritualStage.trayWaiting}
           </div>
         )}
@@ -322,7 +310,7 @@ export function RitualCarouselStage({
     requiredSelections,
   );
   const progressWidth = getProgressWidth(stage, selectionCount, requiredSelections);
-  const visibleCards = deck.length === 0 ? [] : getRibbonWindow(deck, centerIndex, 4);
+  const visibleCards = deck.length === 0 ? [] : getRibbonWindow(deck, centerIndex, 3);
 
   useEffect(() => {
     onChapterChange(stage);
@@ -340,14 +328,25 @@ export function RitualCarouselStage({
   }
 
   function handleWheel(event: React.WheelEvent<HTMLDivElement>) {
-    event.preventDefault();
-
     if (!questionReady || readingReady) {
       return;
     }
 
+    const hasHorizontalIntent =
+      Math.abs(event.deltaX) > Math.abs(event.deltaY) * 0.72 || event.shiftKey;
+
+    if (!hasHorizontalIntent) {
+      return;
+    }
+
+    event.preventDefault();
+
     const dominantDelta =
-      Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+      event.shiftKey && Math.abs(event.deltaX) < 1
+        ? event.deltaY
+        : Math.abs(event.deltaX) > Math.abs(event.deltaY)
+          ? event.deltaX
+          : event.deltaY;
 
     if (Math.abs(dominantDelta) < 8) {
       return;
@@ -409,25 +408,23 @@ export function RitualCarouselStage({
   }
 
   return (
-    <section className="ritual-stage-shell rounded-[2rem] border border-white/10 bg-[rgba(12,17,31,0.74)] p-4 shadow-[0_28px_110px_rgba(0,0,0,0.32)] sm:p-5 lg:p-6">
+    <section className="ritual-stage-shell glass-panel rounded-[2.3rem] p-4 sm:p-5 lg:p-6">
       <div className="grid gap-5 lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start">
         <aside className="min-w-0 space-y-4">
-          <div className="rounded-[1.5rem] border border-white/10 bg-[rgba(8,12,24,0.56)] p-4">
-            <p className="text-xs uppercase tracking-[0.38em] text-[var(--color-accent-soft)]">
+          <div className="glass-panel-soft rounded-[1.7rem] p-4">
+            <p className="apple-eyebrow">
               {spreadType === 'single'
                 ? messages.ritualStage.spreadSingle
                 : messages.ritualStage.spreadThree}
             </p>
             <div className="mt-4 flex items-center justify-between gap-3">
               <div>
-                <p className="text-[10px] uppercase tracking-[0.3em] text-[var(--color-accent-soft)]">
-                  {messages.ritualStage.drawn}
-                </p>
+                <p className="apple-eyebrow text-[10px]">{messages.ritualStage.drawn}</p>
                 <p className="mt-1 text-lg text-[var(--color-foreground)]">
                   {selectionCount} / {requiredSelections}
                 </p>
               </div>
-              <div className="h-2 w-24 overflow-hidden rounded-full bg-white/8">
+              <div className="h-2 w-24 overflow-hidden rounded-full bg-black/6">
                 <motion.div
                   className="h-full rounded-full bg-[linear-gradient(90deg,_rgba(200,169,94,0.9),_rgba(143,120,214,0.9))]"
                   animate={{ width: progressWidth }}
@@ -440,25 +437,19 @@ export function RitualCarouselStage({
             </div>
           </div>
 
-          <div className="rounded-[1.5rem] border border-white/10 bg-[rgba(6,9,18,0.34)] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
-            <p className="text-xs uppercase tracking-[0.32em] text-[var(--color-accent-soft)]">
-              {stageCopy.eyebrow}
-            </p>
-            <h2 className="mt-3 font-display text-[1.95rem] leading-[0.96] text-[var(--color-foreground)]">
+          <div className="glass-panel-soft rounded-[1.7rem] p-4">
+            <p className="apple-eyebrow">{stageCopy.eyebrow}</p>
+            <h2 className="mt-3 text-[1.95rem] font-semibold leading-[1.04] tracking-[-0.025em] text-[var(--color-foreground)]">
               {stageCopy.title}
             </h2>
             <p className="mt-3 text-sm leading-7 text-[var(--color-muted)]">
               {stageCopy.body}
             </p>
-            <p className="mt-4 text-[10px] uppercase tracking-[0.28em] text-[var(--color-accent-soft)]">
-              {stageCopy.cue}
-            </p>
+            <p className="apple-eyebrow mt-4 text-[10px]">{stageCopy.cue}</p>
           </div>
 
-          <div className="rounded-[1.45rem] border border-white/10 bg-[rgba(6,9,18,0.28)] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
-            <p className="text-xs uppercase tracking-[0.35em] text-[var(--color-accent-soft)]">
-              {messages.ritualStage.yourQuestion}
-            </p>
+          <div className="glass-panel-soft rounded-[1.7rem] p-4">
+            <p className="apple-eyebrow">{messages.ritualStage.yourQuestion}</p>
             <p className="mt-3 font-display text-[1.5rem] leading-tight text-[var(--color-foreground)]">
               {getQuestionExcerpt(
                 question,
@@ -482,7 +473,7 @@ export function RitualCarouselStage({
                       : messages.ritualStage.questionSealThree}
             </p>
             {!ritualStarted && questionReady ? (
-              <p className="mt-3 text-[10px] uppercase tracking-[0.28em] text-[var(--color-accent-soft)]">
+              <p className="apple-eyebrow mt-3 text-[10px]">
                 {messages.ritualStage.chamberAwake}
               </p>
             ) : null}
@@ -490,18 +481,16 @@ export function RitualCarouselStage({
         </aside>
 
         <div className="min-w-0 space-y-4">
-          <div className="overflow-hidden rounded-[1.8rem] border border-white/10 bg-[radial-gradient(circle_at_top,_rgba(143,120,214,0.16),_transparent_34%),radial-gradient(circle_at_20%_80%,_rgba(200,169,94,0.14),_transparent_28%),linear-gradient(180deg,_rgba(8,11,21,0.58),_rgba(9,13,24,0.92))] p-4">
+          <div className="glass-panel-soft overflow-hidden rounded-[2rem] p-4">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <p className="text-xs uppercase tracking-[0.35em] text-[var(--color-accent-soft)]">
-                  {messages.ritualStage.shufflingReel}
-                </p>
+                <p className="apple-eyebrow">{messages.ritualStage.shufflingReel}</p>
                 <p className="mt-2 max-w-2xl text-sm leading-7 text-[var(--color-muted)]">
                   {messages.ritualStage.shufflingDescription}
                 </p>
               </div>
 
-              <div className="rounded-full border border-white/10 bg-black/15 px-3 py-2 text-[11px] uppercase tracking-[0.28em] text-[var(--color-accent-soft)]">
+              <div className="rounded-full border border-[var(--color-border-soft)] bg-[var(--color-button-secondary-bg)] px-3 py-2 text-[11px] uppercase tracking-[0.28em] text-[var(--color-accent-soft)]">
                 {messages.ritualStage.focus} {deck.length === 0 ? 0 : centerIndex + 1}
               </div>
             </div>
@@ -516,13 +505,13 @@ export function RitualCarouselStage({
               onKeyDown={handleStageKeyDown}
               tabIndex={0}
               style={{ touchAction: questionReady ? 'pan-y pinch-zoom' : 'auto' }}
-              className="relative mt-5 rounded-[1.45rem] border border-white/10 bg-[rgba(6,9,18,0.34)] px-4 py-6 outline-none"
+              className="ritual-ribbon-viewport relative mt-5 rounded-[1.65rem] px-4 py-6 outline-none"
             >
               <div className={`pointer-events-none absolute inset-x-0 top-0 h-24 -translate-y-1/3 bg-[radial-gradient(circle,_rgba(200,169,94,0.14),_transparent_72%)] ${simplifiedMotion ? '' : 'blur-2xl'}`} />
               <div className="relative flex h-[15rem] items-center justify-center overflow-hidden">
-                <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-[linear-gradient(90deg,_rgba(7,10,20,0.88),_transparent)]" />
-                <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-[linear-gradient(270deg,_rgba(7,10,20,0.88),_transparent)]" />
-                <div className="pointer-events-none absolute left-1/2 top-1/2 h-[12rem] w-[8.5rem] -translate-x-1/2 -translate-y-1/2 rounded-[1.4rem] border border-[var(--color-accent)]/16 bg-[radial-gradient(circle,_rgba(200,169,94,0.12),_transparent_72%)] shadow-[0_0_70px_rgba(200,169,94,0.08)]" />
+                <div className="ritual-ribbon-fade-left pointer-events-none absolute inset-y-0 left-0 w-24" />
+                <div className="ritual-ribbon-fade-right pointer-events-none absolute inset-y-0 right-0 w-24" />
+                <div className="pointer-events-none absolute left-1/2 top-1/2 h-[12rem] w-[8.5rem] -translate-x-1/2 -translate-y-1/2 rounded-[1.4rem] border border-[rgba(188,149,80,0.16)] bg-[radial-gradient(circle,_rgba(200,169,94,0.12),_transparent_72%)] shadow-[0_0_70px_rgba(200,169,94,0.08)]" />
 
                 {visibleCards.map(({ card, deckIndex, offset }) => (
                   <motion.div
@@ -572,14 +561,14 @@ export function RitualCarouselStage({
                 <button
                   type="button"
                   onClick={() => stepRibbon('prev')}
-                  className="rounded-full border border-white/10 px-4 py-2 text-sm text-[var(--color-foreground)] transition-colors hover:bg-white/6"
+                  className="apple-button-secondary rounded-full px-4 py-2 text-sm"
                 >
                   {messages.ritualStage.back}
                 </button>
                 <button
                   type="button"
                   onClick={() => stepRibbon('next')}
-                  className="rounded-full border border-white/10 px-4 py-2 text-sm text-[var(--color-foreground)] transition-colors hover:bg-white/6"
+                  className="apple-button-secondary rounded-full px-4 py-2 text-sm"
                 >
                   {messages.ritualStage.next}
                 </button>
@@ -587,12 +576,10 @@ export function RitualCarouselStage({
             </div>
           </div>
 
-          <div className="ritual-action-shell rounded-[1.5rem] border border-white/10 bg-[rgba(7,10,20,0.82)] p-4 shadow-[0_18px_60px_rgba(0,0,0,0.22)]">
+          <div className="ritual-action-shell glass-panel rounded-[1.8rem] p-4">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-2xl">
-                <p className="text-xs uppercase tracking-[0.35em] text-[var(--color-accent-soft)]">
-                  {stageCopy.eyebrow}
-                </p>
+                <p className="apple-eyebrow">{stageCopy.eyebrow}</p>
                 <p className="mt-2 text-sm leading-7 text-[var(--color-muted)]">
                   {!questionReady
                     ? messages.ritualStage.questionPending
@@ -615,7 +602,7 @@ export function RitualCarouselStage({
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href="/cards"
-                  className="inline-flex rounded-full border border-white/10 px-4 py-3 text-sm text-[var(--color-foreground)] transition-colors hover:bg-white/6"
+                  className="apple-button-secondary inline-flex rounded-full px-4 py-3 text-sm"
                 >
                   {messages.drawFlow.exploreCardsFirst}
                 </Link>
@@ -623,7 +610,7 @@ export function RitualCarouselStage({
                   type="button"
                   onClick={() => onSealDraw(selectedCards.map((card) => card.id))}
                   disabled={!questionReady || !canConfirm || isSubmitting || readingReady}
-                  className="inline-flex justify-center rounded-full bg-[var(--color-accent)] px-5 py-3 text-sm font-medium text-[#1a1524] transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-45"
+                  className="apple-button-primary inline-flex justify-center rounded-full px-5 py-3 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   {readingReady
                     ? locale === 'zh'
@@ -645,7 +632,7 @@ export function RitualCarouselStage({
             </div>
 
             {error ? (
-              <p className="mt-4 text-sm leading-7 text-rose-200">{error}</p>
+              <p className="mt-4 text-sm leading-7 text-rose-600">{error}</p>
             ) : null}
           </div>
         </div>

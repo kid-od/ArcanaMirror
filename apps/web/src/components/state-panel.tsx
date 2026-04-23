@@ -12,9 +12,12 @@ type StatePanelProps = {
 };
 
 const toneStyles = {
-  default: 'border-white/10 bg-[var(--color-panel)]',
-  error: 'border-rose-400/30 bg-[rgba(78,20,36,0.48)]',
-  success: 'border-emerald-300/20 bg-[rgba(15,56,44,0.45)]',
+  default:
+    'border-[var(--color-border)] bg-[var(--color-panel)] shadow-[var(--shadow-strong)]',
+  error:
+    'border-[rgba(244,63,94,0.18)] bg-[rgba(255,244,246,0.78)] shadow-[0_24px_70px_rgba(244,63,94,0.08)]',
+  success:
+    'border-[rgba(16,185,129,0.18)] bg-[rgba(236,253,245,0.78)] shadow-[0_24px_70px_rgba(16,185,129,0.08)]',
 } as const;
 
 export function StatePanel({
@@ -26,14 +29,12 @@ export function StatePanel({
 }: StatePanelProps) {
   return (
     <section
-      className={`rounded-[1.75rem] border p-6 shadow-[0_20px_80px_rgba(0,0,0,0.22)] ${toneStyles[tone]}`}
+      className={`rounded-[1.9rem] border p-6 backdrop-blur-[16px] ${toneStyles[tone]}`}
     >
       {eyebrow ? (
-        <p className="text-xs uppercase tracking-[0.35em] text-[var(--color-accent-soft)]">
-          {eyebrow}
-        </p>
+        <p className="apple-eyebrow">{eyebrow}</p>
       ) : null}
-      <h2 className="mt-3 font-display text-3xl text-[var(--color-foreground)]">
+      <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-[var(--color-foreground)]">
         {title}
       </h2>
       <p className="mt-3 max-w-2xl text-sm leading-7 text-[var(--color-muted)]">
@@ -42,7 +43,7 @@ export function StatePanel({
       {action ? (
         <Link
           href={action.href}
-          className="mt-6 inline-flex rounded-full border border-[var(--color-accent)]/35 px-4 py-2 text-sm text-[var(--color-foreground)] transition-colors hover:bg-white/6"
+          className="apple-button-secondary mt-6 inline-flex rounded-full px-4 py-2 text-sm"
         >
           {action.label}
         </Link>

@@ -1,5 +1,15 @@
-import "dotenv/config";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 import { defineConfig } from "prisma/config";
+
+const envFile = [
+  resolve(process.cwd(), "apps/api/.env"),
+  resolve(process.cwd(), ".env"),
+].find((candidate) => existsSync(candidate));
+
+if (envFile) {
+  process.loadEnvFile(envFile);
+}
 
 const datasourceUrl =
   process.env.DATABASE_URL?.trim() ||
