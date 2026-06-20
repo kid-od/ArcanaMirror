@@ -14,7 +14,7 @@ export async function SiteFooter() {
   return (
     <footer className="pb-8 pt-2">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-5 sm:px-6 lg:px-8">
-        <div className="glass-panel-soft flex flex-col gap-4 rounded-[2rem] px-6 py-6 md:flex-row md:items-center md:justify-between">
+        <div className="site-footer-panel glass-panel-soft flex flex-col gap-4 rounded-[1.5rem] px-6 py-6 md:flex-row md:items-center md:justify-between">
           <div>
             <p className="text-xl font-extrabold tracking-[-0.04em] text-[var(--color-command-strong)]">
               Arcana Mirror

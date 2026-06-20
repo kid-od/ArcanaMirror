@@ -19,23 +19,23 @@ export function SiteHeader() {
 
   return (
     <header className="site-header-glass sticky top-0 z-30">
-      <div className="mx-auto flex w-full max-w-7xl px-5 py-4 sm:px-6 lg:px-8">
-        <div className="glass-panel glass-panel-strong flex min-h-[5rem] w-full flex-wrap items-center justify-between gap-4 rounded-[2rem] px-4 py-3 sm:px-5">
+      <div className="mx-auto flex w-full max-w-7xl px-4 py-3 sm:px-6 sm:py-4 lg:px-8">
+        <div className="site-header-panel glass-panel glass-panel-strong flex min-h-[4.1rem] w-full flex-wrap items-center justify-between gap-3 rounded-[1.25rem] px-3 py-2.5 sm:min-h-[4.75rem] sm:gap-4 sm:rounded-[1.5rem] sm:px-5 sm:py-3">
           <Link href="/" className="group flex items-center gap-3">
-            <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-command-soft)] text-sm font-semibold tracking-[0.2em] text-[var(--color-command-strong)] transition-transform duration-500 group-hover:-translate-y-0.5">
+            <span className="site-mark inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-command-soft)] text-xs font-semibold tracking-[0.2em] text-[var(--color-command-strong)] transition-transform duration-500 group-hover:-translate-y-0.5 sm:h-11 sm:w-11 sm:text-sm">
               AM
             </span>
             <div>
-              <p className="text-lg font-semibold tracking-[-0.025em] text-[var(--color-command-strong)] sm:text-xl">
+              <p className="text-base font-semibold tracking-[-0.025em] text-[var(--color-command-strong)] sm:text-xl">
                 {messages.header.wordmark}
               </p>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[var(--color-muted)]">
+              <p className="text-[9px] font-semibold uppercase tracking-[0.24em] text-[var(--color-muted)] sm:text-[10px] sm:tracking-[0.28em]">
                 {messages.header.tagline}
               </p>
             </div>
           </Link>
 
-          <div className="flex flex-wrap items-center justify-end gap-3">
+          <div className="flex flex-wrap items-center justify-end gap-2 sm:gap-3">
             <nav className="hidden items-center gap-2 rounded-full bg-[var(--color-surface-low)] p-1 md:flex">
               {links.map((link) => {
                 const active =
@@ -65,7 +65,7 @@ export function SiteHeader() {
                 data-active={theme === 'light'}
                 aria-pressed={theme === 'light'}
                 onClick={() => setTheme('light')}
-                className="apple-chip rounded-full px-3 py-2 text-sm"
+                className="apple-chip rounded-full px-2.5 py-2 text-xs sm:px-3 sm:text-sm"
               >
                 {messages.header.themeLight}
               </button>
@@ -74,7 +74,7 @@ export function SiteHeader() {
                 data-active={theme === 'dark'}
                 aria-pressed={theme === 'dark'}
                 onClick={() => setTheme('dark')}
-                className="apple-chip rounded-full px-3 py-2 text-sm"
+                className="apple-chip rounded-full px-2.5 py-2 text-xs sm:px-3 sm:text-sm"
               >
                 {messages.header.themeDark}
               </button>
@@ -85,7 +85,7 @@ export function SiteHeader() {
               onClick={() => setLocale(locale === 'zh' ? 'en' : 'zh')}
               disabled={isSwitching}
               aria-label={messages.header.localeLabel}
-              className="apple-button-secondary inline-flex min-w-[4.5rem] justify-center rounded-full px-4 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-60"
+              className="apple-button-secondary inline-flex min-w-[3.8rem] justify-center rounded-full px-3 py-2 text-xs disabled:cursor-not-allowed disabled:opacity-60 sm:min-w-[4.5rem] sm:px-4 sm:text-sm"
             >
               {messages.header.localeButton}
             </button>
@@ -93,7 +93,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <div className="mobile-nav-ribbon mx-auto flex w-full max-w-7xl gap-2 overflow-x-auto px-5 pb-3 sm:px-6 md:hidden lg:px-8">
+      <div className="mobile-nav-ribbon mx-auto flex w-full max-w-7xl gap-2 overflow-x-auto px-4 pb-3 sm:px-6 md:hidden lg:px-8">
         {links.map((link) => {
           const active =
             link.href === '/'
@@ -105,7 +105,7 @@ export function SiteHeader() {
               key={link.href}
               href={link.href}
               data-active={active}
-              className="apple-chip shrink-0 rounded-full px-4 py-2 text-sm"
+              className="apple-chip shrink-0 rounded-full px-4 py-2 text-xs"
             >
               {link.label}
             </Link>

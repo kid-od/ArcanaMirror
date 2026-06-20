@@ -37,10 +37,15 @@ export function RevealSequence({
   const prefersReducedMotion = useReducedMotion();
   const isCoarsePointer = useCoarsePointer();
   const messages = getMessages(locale);
-  const reducedMotion = Boolean(prefersReducedMotion || isCoarsePointer);
+  const reducedMotion = Boolean(prefersReducedMotion);
+  const touchOptimizedMotion = Boolean(isCoarsePointer);
+  const revealDelayUnit = touchOptimizedMotion ? 0.08 : 0.14;
   const revealTransition = reducedMotion
     ? { duration: 0 }
-    : { duration: 0.56, ease: [0.22, 1, 0.36, 1] as const };
+    : {
+        duration: touchOptimizedMotion ? 0.38 : 0.56,
+        ease: [0.22, 1, 0.36, 1] as const,
+      };
 
   if (!reading) {
     return (
@@ -81,7 +86,7 @@ export function RevealSequence({
           animate={{ opacity: 1, y: 0 }}
           transition={{
             ...revealTransition,
-            delay: reducedMotion ? 0 : 0.08,
+            delay: reducedMotion ? 0 : touchOptimizedMotion ? 0.04 : 0.08,
           }}
           className="rounded-[1.8rem] bg-[var(--color-surface-low)] p-5"
         >
@@ -105,7 +110,7 @@ export function RevealSequence({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{
                 ...revealTransition,
-                delay: reducedMotion ? 0 : index * 0.14,
+                delay: reducedMotion ? 0 : index * revealDelayUnit,
               }}
               className={
                 spreadType === 'single'
@@ -118,7 +123,7 @@ export function RevealSequence({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
                   ...revealTransition,
-                  delay: reducedMotion ? 0 : index * 0.14 + 0.04,
+                  delay: reducedMotion ? 0 : index * revealDelayUnit + 0.04,
                 }}
                 className="mb-4"
               >
@@ -138,7 +143,9 @@ export function RevealSequence({
                   animate={{ opacity: 1, rotateY: 0 }}
                   transition={{
                     ...revealTransition,
-                    delay: reducedMotion ? 0 : index * 0.14 + 0.1,
+                    delay: reducedMotion
+                      ? 0
+                      : index * revealDelayUnit + (touchOptimizedMotion ? 0.06 : 0.1),
                   }}
                 >
                   <Link
@@ -165,7 +172,9 @@ export function RevealSequence({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
                   ...revealTransition,
-                  delay: reducedMotion ? 0 : index * 0.14 + 0.18,
+                  delay: reducedMotion
+                    ? 0
+                    : index * revealDelayUnit + (touchOptimizedMotion ? 0.1 : 0.18),
                 }}
                 className="rounded-[1.5rem] bg-[var(--color-surface-low)] mt-4 p-4"
               >
@@ -197,7 +206,7 @@ export function RevealSequence({
           animate={{ opacity: 1, y: 0 }}
           transition={{
             ...revealTransition,
-            delay: reducedMotion ? 0 : 0.18,
+            delay: reducedMotion ? 0 : touchOptimizedMotion ? 0.1 : 0.18,
           }}
           className="rounded-[1.8rem] bg-[var(--color-surface-low)] p-5"
         >
@@ -212,7 +221,7 @@ export function RevealSequence({
           animate={{ opacity: 1, y: 0 }}
           transition={{
             ...revealTransition,
-            delay: reducedMotion ? 0 : 0.24,
+            delay: reducedMotion ? 0 : touchOptimizedMotion ? 0.14 : 0.24,
           }}
           className="glass-panel-dark flex flex-col justify-between gap-4 rounded-[1.8rem] p-5"
         >
@@ -226,7 +235,7 @@ export function RevealSequence({
             type="button"
             onClick={onOpenReading}
             disabled={isNavigating}
-            whileHover={reducedMotion ? undefined : { y: -2 }}
+            whileHover={reducedMotion || touchOptimizedMotion ? undefined : { y: -2 }}
             whileTap={reducedMotion ? undefined : { scale: 0.98 }}
             className="apple-button-primary inline-flex w-fit rounded-full px-5 py-3 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-60"
           >

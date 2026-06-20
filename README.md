@@ -11,12 +11,13 @@ Arcana Mirror 是一个以“象征性反思”而不是“宿命式预言”为
 - 前后端分离的 REST API
 - PostgreSQL + Prisma 持久化阅读结果
 
-当前网页视觉采用一条新的混合方向：
+当前网页采用 `Immersive Focus` 视觉方向：
 
-- 首页保留 Apple 式产品清晰度与大留白，但色彩更接近塔罗的深紫、烟金与羊皮纸暖调
-- 抽牌、结果、卡牌库更偏安静克制的玻璃层级界面
-- 大标题使用更舒展的衬线 display 排版，避免超粗无衬线造成字符粘连
-- 保留 Arcana Mirror 原本的神秘感，但减少厚重、廉价或过度玄学化的装饰
+- 默认进入月夜深色主题，以深梅紫、炭黑、烟金建立沉浸感
+- 首页使用真实月夜山景素材承载主叙事，不再依赖大量装饰性玻璃卡片
+- 导航、抽牌、结果与卡牌库共享统一的暗色表面、金色焦点态和衬线标题
+- 保留浅色主题切换，同时把深色主题设为默认体验
+- 动效、主题切换、语言切换、手势抽卡与触控 fallback 保持完整可用
 
 ## 当前体验
 
@@ -93,9 +94,9 @@ Arcana Mirror 是一个以“象征性反思”而不是“宿命式预言”为
 │   ├── api/   # NestJS API
 │   └── web/   # Next.js Web App
 ├── docker-compose.yml
-├── README.md
-├── SPEC.md
-└── AGENTS.md
+├── README.md                # 项目说明与本地运行
+├── SPEC.md                  # 产品与交互基线
+└── AGENTS.md                # 协作与设计约束
 ```
 
 和抽卡流程直接相关的核心文件：
@@ -194,7 +195,7 @@ pnpm prisma:generate:api
 pnpm prisma:migrate:deploy:api
 
 pnpm --filter web lint
-pnpm --filter api test -- --runInBand src/readings/readings.service.spec.ts
+pnpm --filter api lint
 ```
 
 ## 当前接口概览
@@ -214,3 +215,8 @@ pnpm --filter api test -- --runInBand src/readings/readings.service.spec.ts
 
 - [SPEC.md](./SPEC.md)：当前产品与交互基线说明
 - [AGENTS.md](./AGENTS.md)：协作约束、产品方向与实现边界
+
+## 界面资产
+
+- `apps/web/public/visuals/moonlit-ritual-landscape.png`：首页月夜山景主视觉
+- 其余卡牌视觉继续由现有卡牌组件和 API 数据驱动

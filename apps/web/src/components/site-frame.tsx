@@ -20,7 +20,7 @@ export function SiteFrame({ children }: SiteFrameProps) {
 
       <div className="relative z-10 flex min-h-screen flex-col">
         <SiteHeader />
-        <main className="page-shell mx-auto flex w-full max-w-7xl flex-1 flex-col px-5 py-8 sm:px-6 lg:px-8 lg:py-12">
+        <main className="page-shell mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 py-5 sm:px-6 sm:py-8 lg:px-8 lg:py-12">
           {children}
         </main>
         <SiteFooter />

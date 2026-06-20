@@ -58,10 +58,6 @@ export class TarotCardsService implements OnModuleInit {
   constructor(private readonly prisma: PrismaService) {}
 
   async onModuleInit() {
-    if (process.env.NODE_ENV === 'test') {
-      return;
-    }
-
     await this.ensureCatalogSeeded();
   }
 

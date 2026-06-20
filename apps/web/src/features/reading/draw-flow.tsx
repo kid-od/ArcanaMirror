@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useReducedMotion } from 'motion/react';
 import { useCallback, useRef, useState, useTransition } from 'react';
-import { useCoarsePointer } from '@/src/hooks/use-coarse-pointer';
 import { useLocale } from '@/src/i18n/locale-provider';
 import {
   CardSummary,
@@ -46,7 +45,6 @@ export function DrawFlow({
 }: DrawFlowProps) {
   const router = useRouter();
   const prefersReducedMotion = useReducedMotion();
-  const isCoarsePointer = useCoarsePointer();
   const { locale, messages } = useLocale();
   const questionSectionRef = useRef<HTMLElement>(null);
   const ritualSectionRef = useRef<HTMLElement>(null);
@@ -67,7 +65,7 @@ export function DrawFlow({
   const [isNavigating, startNavigation] = useTransition();
   const questionReady = question.trim().length >= 3;
   const readingReady = reading !== null;
-  const reducedMotion = Boolean(prefersReducedMotion || isCoarsePointer);
+  const reducedMotion = Boolean(prefersReducedMotion);
   const chapterLabels: Record<RitualChapter, string> = messages.drawFlow.chapters;
   const deckSeed = `${spreadType}:${resetKey}:${question.trim() || 'blank'}`;
   const shouldRenderFallbackFlow = fallbackActive || isSubmitting || readingReady;
@@ -273,12 +271,12 @@ export function DrawFlow({
   }
 
   return (
-    <div className="space-y-10 lg:space-y-12">
+    <div className="space-y-7 sm:space-y-10 lg:space-y-12">
       <section
         ref={questionSectionRef}
         data-ritual-stage="question"
         style={{ scrollMarginTop: 'calc(var(--site-header-height) + 1rem)' }}
-        className="glass-panel-soft hero-gradient rounded-[2.4rem] p-5 md:p-6 lg:p-7"
+        className="draw-question-panel glass-panel-soft hero-gradient rounded-[1.7rem] p-4 sm:rounded-[2.4rem] sm:p-5 md:p-6 lg:p-7"
       >
         <div className="grid gap-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-start">
           <div className="flex min-w-0 h-full flex-col">
@@ -290,7 +288,7 @@ export function DrawFlow({
               {description}
             </p>
 
-            <div className="mt-6 flex flex-wrap gap-2 rounded-full border border-[var(--color-border-soft)] bg-[var(--color-chip-bg)] p-1">
+            <div className="ritual-step-pills mt-6 flex gap-2 overflow-x-auto rounded-full border border-[var(--color-border-soft)] bg-[var(--color-chip-bg)] p-1 sm:flex-wrap">
               {chapters.map((chapter, index) => {
                 const active = chapters.indexOf(activeChapter) >= index;
 
@@ -298,7 +296,7 @@ export function DrawFlow({
                   <div
                     key={chapter}
                     data-active={active}
-                    className="apple-chip rounded-full px-4 py-2 text-xs uppercase tracking-[0.3em]"
+                    className="apple-chip shrink-0 rounded-full px-3 py-2 text-[10px] uppercase tracking-[0.24em] sm:px-4 sm:text-xs sm:tracking-[0.3em]"
                   >
                     {chapterLabels[chapter]}
                   </div>
@@ -306,9 +304,9 @@ export function DrawFlow({
               })}
             </div>
 
-            <div className="rounded-[1.8rem] bg-[var(--color-surface-lowest)] mt-9 p-5 shadow-[var(--shadow-soft)]">
+            <div className="rounded-[1.35rem] bg-[var(--color-surface-lowest)] mt-7 p-4 shadow-[var(--shadow-soft)] sm:mt-9 sm:rounded-[1.8rem] sm:p-5">
               <p className="apple-eyebrow">{messages.drawFlow.supportEyebrow}</p>
-              <h2 className="mt-3 text-[2rem] font-semibold leading-[1.02] tracking-[-0.04em] text-[var(--color-foreground)]">
+              <h2 className="mt-3 text-[1.65rem] font-semibold leading-[1.05] tracking-[-0.04em] text-[var(--color-foreground)] sm:text-[2rem]">
                 {messages.drawFlow.supportTitle}
               </h2>
 
@@ -316,7 +314,7 @@ export function DrawFlow({
                 {messages.drawFlow.supportItems.map((item, index) => (
                   <article
                     key={item.title}
-                    className="rounded-[1.35rem] border border-[var(--color-border-soft)] bg-[var(--color-button-secondary-bg)] px-4 py-4"
+                    className="rounded-[1.1rem] border border-[var(--color-border-soft)] bg-[var(--color-button-secondary-bg)] px-4 py-4 sm:rounded-[1.35rem]"
                   >
                     <div className="flex items-start gap-3">
                       <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--color-border-soft)] bg-[var(--color-panel-highlight)] text-xs tracking-[0.25em] text-[var(--color-accent-soft)]">
@@ -337,9 +335,9 @@ export function DrawFlow({
             </div>
           </div>
 
-          <div className="min-w-0 rounded-[1.9rem] bg-[var(--color-surface-lowest)] p-5 shadow-[var(--shadow-soft)]">
+          <div className="min-w-0 rounded-[1.45rem] bg-[var(--color-surface-lowest)] p-4 shadow-[var(--shadow-soft)] sm:rounded-[1.9rem] sm:p-5">
             <p className="apple-eyebrow">{messages.drawFlow.stepOne}</p>
-            <h2 className="mt-3 text-[2.2rem] font-semibold leading-tight tracking-[-0.025em] text-[var(--color-foreground)]">
+            <h2 className="mt-3 text-[1.85rem] font-semibold leading-tight tracking-[-0.025em] text-[var(--color-foreground)] sm:text-[2.2rem]">
               {messages.drawFlow.stepTitle}
             </h2>
             <p className="mt-3 text-sm leading-7 text-[var(--color-muted)]">
@@ -353,29 +351,29 @@ export function DrawFlow({
                 onChange={(event) => handleQuestionChange(event.target.value)}
                 rows={5}
                 placeholder={messages.drawFlow.questionPlaceholder}
-                className="apple-input w-full rounded-[1.45rem] px-5 py-4 text-base"
+                className="apple-input min-h-[9.5rem] w-full rounded-[1.2rem] px-4 py-4 text-base sm:rounded-[1.45rem] sm:px-5"
               />
             </label>
 
-            <div className="mt-4 flex flex-wrap gap-3">
+            <div className="ritual-prompt-row mt-4 flex gap-3 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
               {prompts.map((prompt) => (
                 <button
                   key={prompt}
                   type="button"
                   onClick={() => handlePromptSelect(prompt)}
-                  className="apple-chip rounded-full px-4 py-2 text-left text-sm"
+                  className="apple-chip shrink-0 rounded-full px-4 py-2 text-left text-sm sm:shrink"
                 >
                   {prompt}
                 </button>
               ))}
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-4">
+            <div className="mt-6 grid gap-3 sm:flex sm:flex-wrap sm:items-center sm:gap-4">
               <button
                 type="button"
                 onClick={handleBeginRitual}
                 disabled={!questionReady || isDeckLoading}
-                className="apple-button-primary inline-flex rounded-full px-6 py-3 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-45"
+                className="apple-button-primary inline-flex justify-center rounded-full px-6 py-3 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-45"
               >
                 {isDeckLoading
                   ? messages.drawFlow.gesture.loadingDeck
@@ -383,7 +381,7 @@ export function DrawFlow({
               </button>
               <Link
                 href="/cards"
-                className="apple-button-secondary inline-flex rounded-full px-5 py-3 text-sm"
+                className="apple-button-secondary inline-flex justify-center rounded-full px-5 py-3 text-sm"
               >
                 {messages.drawFlow.exploreCardsFirst}
               </Link>

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'motion/react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useCoarsePointer } from '@/src/hooks/use-coarse-pointer';
 import { getMessages } from '@/src/i18n/messages';
 import { AppLocale } from '@/src/i18n/shared';
@@ -126,7 +126,8 @@ function DeckBack({
   distance,
   selected,
   disabled,
-  simplifiedMotion,
+  reducedMotion,
+  touchOptimizedMotion,
   onSelect,
 }: {
   locale: AppLocale;
@@ -134,12 +135,14 @@ function DeckBack({
   distance: number;
   selected: boolean;
   disabled: boolean;
-  simplifiedMotion: boolean;
+  reducedMotion: boolean;
+  touchOptimizedMotion: boolean;
   onSelect: () => void;
 }) {
   const messages = getMessages(locale);
   const focusScale = distance === 0 ? 1 : distance === 1 ? 0.94 : distance === 2 ? 0.84 : 0.74;
   const focusOpacity = distance === 0 ? 1 : distance === 1 ? 0.78 : distance === 2 ? 0.48 : 0.22;
+  const motionDuration = reducedMotion ? 0 : touchOptimizedMotion ? 0.2 : 0.34;
   const accentClass =
     card.accent === 'gold'
       ? 'from-[rgba(200,169,94,0.28)]'
@@ -164,17 +167,17 @@ function DeckBack({
         scale: selected ? 0.86 : focusScale,
       }}
       transition={{
-        duration: simplifiedMotion ? 0 : 0.34,
+        duration: motionDuration,
         ease: [0.22, 1, 0.36, 1],
       }}
       whileHover={
-        !disabled && !selected && !simplifiedMotion && distance <= 1
+        !disabled && !selected && !reducedMotion && !touchOptimizedMotion && distance <= 1
           ? { y: card.lift - 6, scale: Math.min(focusScale + 0.04, 1.04) }
           : undefined
       }
       whileTap={
-        !disabled && !selected && !simplifiedMotion
-          ? { scale: focusScale * 0.97 }
+        !disabled && !selected && !reducedMotion
+          ? { scale: focusScale * (touchOptimizedMotion ? 0.985 : 0.97) }
           : undefined
       }
       style={{ zIndex: selected ? 1 : Math.max(3, 10 - distance) }}
@@ -284,8 +287,13 @@ export function RitualCarouselStage({
 }: RitualScrollStageProps) {
   const prefersReducedMotion = useReducedMotion();
   const isCoarsePointer = useCoarsePointer();
+  const lastStepAtRef = useRef(0);
   const messages = getMessages(locale);
-  const simplifiedMotion = Boolean(prefersReducedMotion || isCoarsePointer);
+  const reducedMotion = Boolean(prefersReducedMotion);
+  const touchOptimizedMotion = Boolean(isCoarsePointer);
+  const ribbonMotionDuration = reducedMotion ? 0 : touchOptimizedMotion ? 0.18 : 0.32;
+  const progressMotionDuration = reducedMotion ? 0 : touchOptimizedMotion ? 0.2 : 0.35;
+  const stepCooldownMs = touchOptimizedMotion ? 170 : 110;
   const requiredSelections = spreadType === 'single' ? 1 : 3;
   const deck = useMemo(() => createRitualDeck(cards, deckSeed), [cards, deckSeed]);
   const slotLabels =
@@ -317,10 +325,17 @@ export function RitualCarouselStage({
   }, [onChapterChange, stage]);
 
   function stepRibbon(direction: 'prev' | 'next') {
-    if (deck.length === 0) {
+    if (!questionReady || readingReady || deck.length === 0) {
       return;
     }
 
+    const now = window.performance.now();
+
+    if (now - lastStepAtRef.current < stepCooldownMs) {
+      return;
+    }
+
+    lastStepAtRef.current = now;
     setHasInteracted(true);
     setCenterIndex((current) =>
       wrapIndex(current + (direction === 'next' ? 1 : -1), deck.length),
@@ -373,6 +388,10 @@ export function RitualCarouselStage({
   }
 
   function handleStageKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (!questionReady || readingReady || deck.length === 0) {
+      return;
+    }
+
     if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
       event.preventDefault();
       stepRibbon('next');
@@ -408,10 +427,10 @@ export function RitualCarouselStage({
   }
 
   return (
-    <section className="ritual-stage-shell glass-panel rounded-[2.3rem] p-4 sm:p-5 lg:p-6">
+    <section className="ritual-stage-shell glass-panel rounded-[1.7rem] p-3 sm:rounded-[2.3rem] sm:p-5 lg:p-6">
       <div className="grid gap-5 lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start">
         <aside className="min-w-0 space-y-4">
-          <div className="glass-panel-soft rounded-[1.7rem] p-4">
+          <div className="glass-panel-soft rounded-[1.25rem] p-4 sm:rounded-[1.7rem]">
             <p className="apple-eyebrow">
               {spreadType === 'single'
                 ? messages.ritualStage.spreadSingle
@@ -429,7 +448,7 @@ export function RitualCarouselStage({
                   className="h-full rounded-full bg-[linear-gradient(90deg,_rgba(200,169,94,0.9),_rgba(143,120,214,0.9))]"
                   animate={{ width: progressWidth }}
                   transition={{
-                    duration: simplifiedMotion ? 0 : 0.35,
+                    duration: progressMotionDuration,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                 />
@@ -437,9 +456,9 @@ export function RitualCarouselStage({
             </div>
           </div>
 
-          <div className="glass-panel-soft rounded-[1.7rem] p-4">
+          <div className="glass-panel-soft rounded-[1.25rem] p-4 sm:rounded-[1.7rem]">
             <p className="apple-eyebrow">{stageCopy.eyebrow}</p>
-            <h2 className="mt-3 text-[1.95rem] font-semibold leading-[1.04] tracking-[-0.025em] text-[var(--color-foreground)]">
+            <h2 className="mt-3 text-[1.6rem] font-semibold leading-[1.04] tracking-[-0.025em] text-[var(--color-foreground)] sm:text-[1.95rem]">
               {stageCopy.title}
             </h2>
             <p className="mt-3 text-sm leading-7 text-[var(--color-muted)]">
@@ -448,9 +467,9 @@ export function RitualCarouselStage({
             <p className="apple-eyebrow mt-4 text-[10px]">{stageCopy.cue}</p>
           </div>
 
-          <div className="glass-panel-soft rounded-[1.7rem] p-4">
+          <div className="glass-panel-soft rounded-[1.25rem] p-4 sm:rounded-[1.7rem]">
             <p className="apple-eyebrow">{messages.ritualStage.yourQuestion}</p>
-            <p className="mt-3 font-display text-[1.5rem] leading-tight text-[var(--color-foreground)]">
+            <p className="mt-3 font-display text-[1.3rem] leading-tight text-[var(--color-foreground)] sm:text-[1.5rem]">
               {getQuestionExcerpt(
                 question,
                 questionReady,
@@ -481,7 +500,7 @@ export function RitualCarouselStage({
         </aside>
 
         <div className="min-w-0 space-y-4">
-          <div className="glass-panel-soft overflow-hidden rounded-[2rem] p-4">
+          <div className="glass-panel-soft overflow-hidden rounded-[1.45rem] p-3 sm:rounded-[2rem] sm:p-4">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <p className="apple-eyebrow">{messages.ritualStage.shufflingReel}</p>
@@ -498,17 +517,17 @@ export function RitualCarouselStage({
             <motion.div
               drag="x"
               dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={simplifiedMotion ? 0.02 : 0.08}
+              dragElastic={reducedMotion ? 0.02 : touchOptimizedMotion ? 0.05 : 0.08}
               dragMomentum={false}
               onDragEnd={handleDragEnd}
               onWheel={handleWheel}
               onKeyDown={handleStageKeyDown}
               tabIndex={0}
               style={{ touchAction: questionReady ? 'pan-y pinch-zoom' : 'auto' }}
-              className="ritual-ribbon-viewport relative mt-5 rounded-[1.65rem] px-4 py-6 outline-none"
+              className="ritual-ribbon-viewport relative mt-5 rounded-[1.25rem] px-2 py-4 outline-none sm:rounded-[1.65rem] sm:px-4 sm:py-6"
             >
-              <div className={`pointer-events-none absolute inset-x-0 top-0 h-24 -translate-y-1/3 bg-[radial-gradient(circle,_rgba(200,169,94,0.14),_transparent_72%)] ${simplifiedMotion ? '' : 'blur-2xl'}`} />
-              <div className="relative flex h-[15rem] items-center justify-center overflow-hidden">
+              <div className={`pointer-events-none absolute inset-x-0 top-0 h-24 -translate-y-1/3 bg-[radial-gradient(circle,_rgba(200,169,94,0.14),_transparent_72%)] ${touchOptimizedMotion || reducedMotion ? '' : 'blur-2xl'}`} />
+              <div className="relative flex h-[13rem] items-center justify-center overflow-hidden sm:h-[15rem]">
                 <div className="ritual-ribbon-fade-left pointer-events-none absolute inset-y-0 left-0 w-24" />
                 <div className="ritual-ribbon-fade-right pointer-events-none absolute inset-y-0 right-0 w-24" />
                 <div className="pointer-events-none absolute left-1/2 top-1/2 h-[12rem] w-[8.5rem] -translate-x-1/2 -translate-y-1/2 rounded-[1.4rem] border border-[rgba(188,149,80,0.16)] bg-[radial-gradient(circle,_rgba(200,169,94,0.12),_transparent_72%)] shadow-[0_0_70px_rgba(200,169,94,0.08)]" />
@@ -518,11 +537,11 @@ export function RitualCarouselStage({
                     key={`${card.id}-${deckIndex}`}
                     className="absolute left-1/2 top-1/2"
                     animate={{
-                      x: offset * 58,
+                      x: offset * (touchOptimizedMotion ? 52 : 58),
                       y: Math.abs(offset) * 5,
                     }}
                     transition={{
-                      duration: simplifiedMotion ? 0 : 0.32,
+                      duration: ribbonMotionDuration,
                       ease: [0.22, 1, 0.36, 1],
                     }}
                     style={{ translateX: '-50%', translateY: '-50%' }}
@@ -533,7 +552,8 @@ export function RitualCarouselStage({
                       distance={Math.abs(offset)}
                       selected={selectedCards.some((item) => item.id === card.id)}
                       disabled={!questionReady || readingReady || isSubmitting}
-                      simplifiedMotion={simplifiedMotion}
+                      reducedMotion={reducedMotion}
+                      touchOptimizedMotion={touchOptimizedMotion}
                       onSelect={() => handleCardSelect(deckIndex)}
                     />
                   </motion.div>
@@ -543,8 +563,10 @@ export function RitualCarouselStage({
 
             <div className="mt-4 grid gap-3 md:grid-cols-[1fr_auto] md:items-start">
               <div
-                className={`grid gap-3 ${
-                  spreadType === 'single' ? 'max-w-[8rem] grid-cols-1' : 'grid-cols-3'
+                className={`ritual-selection-tray grid gap-3 ${
+                  spreadType === 'single'
+                    ? 'max-w-[8rem] grid-cols-1'
+                    : 'grid-flow-col auto-cols-[7.4rem] sm:grid-flow-row sm:auto-cols-auto sm:grid-cols-3'
                 }`}
               >
                 {slotLabels.map((label, index) => (
@@ -557,18 +579,20 @@ export function RitualCarouselStage({
                 ))}
               </div>
 
-              <div className="flex items-center gap-2 md:flex-col">
+              <div className="grid grid-cols-2 gap-2 md:flex md:flex-col">
                 <button
                   type="button"
                   onClick={() => stepRibbon('prev')}
-                  className="apple-button-secondary rounded-full px-4 py-2 text-sm"
+                  disabled={!questionReady || readingReady}
+                  className="apple-button-secondary rounded-full px-4 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   {messages.ritualStage.back}
                 </button>
                 <button
                   type="button"
                   onClick={() => stepRibbon('next')}
-                  className="apple-button-secondary rounded-full px-4 py-2 text-sm"
+                  disabled={!questionReady || readingReady}
+                  className="apple-button-secondary rounded-full px-4 py-2 text-sm disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   {messages.ritualStage.next}
                 </button>
@@ -576,7 +600,7 @@ export function RitualCarouselStage({
             </div>
           </div>
 
-          <div className="ritual-action-shell glass-panel rounded-[1.8rem] p-4">
+          <div className="ritual-action-shell glass-panel rounded-[1.35rem] p-4 sm:rounded-[1.8rem]">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-2xl">
                 <p className="apple-eyebrow">{stageCopy.eyebrow}</p>
@@ -599,10 +623,10 @@ export function RitualCarouselStage({
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="grid gap-3 sm:flex sm:flex-wrap sm:items-center">
                 <Link
                   href="/cards"
-                  className="apple-button-secondary inline-flex rounded-full px-4 py-3 text-sm"
+                  className="apple-button-secondary inline-flex justify-center rounded-full px-4 py-3 text-sm"
                 >
                   {messages.drawFlow.exploreCardsFirst}
                 </Link>
