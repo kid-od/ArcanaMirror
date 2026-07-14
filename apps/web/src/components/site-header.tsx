@@ -2,11 +2,13 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { motion, useReducedMotion } from 'motion/react';
 import { useLocale } from '@/src/i18n/locale-provider';
 import { useTheme } from '@/src/theme/theme-provider';
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const prefersReducedMotion = useReducedMotion();
   const { locale, setLocale, isSwitching, messages } = useLocale();
   const { theme, setTheme } = useTheme();
   const links = [
@@ -48,9 +50,21 @@ export function SiteHeader() {
                     key={link.href}
                     href={link.href}
                     data-active={active}
-                    className="apple-chip rounded-full px-4 py-2 text-sm"
+                    aria-current={active ? 'page' : undefined}
+                    className="site-nav-link apple-chip relative isolate overflow-hidden rounded-full px-4 py-2 text-sm"
                   >
-                    {link.label}
+                    {active ? (
+                      <motion.span
+                        layoutId="desktop-active-route"
+                        className="site-nav-link__active"
+                        transition={
+                          prefersReducedMotion
+                            ? { duration: 0 }
+                            : { type: 'spring', stiffness: 360, damping: 34 }
+                        }
+                      />
+                    ) : null}
+                    <span className="relative z-10">{link.label}</span>
                   </Link>
                 );
               })}
@@ -105,9 +119,21 @@ export function SiteHeader() {
               key={link.href}
               href={link.href}
               data-active={active}
-              className="apple-chip shrink-0 rounded-full px-4 py-2 text-xs"
+              aria-current={active ? 'page' : undefined}
+              className="site-nav-link apple-chip relative isolate shrink-0 overflow-hidden rounded-full px-4 py-2 text-xs"
             >
-              {link.label}
+              {active ? (
+                <motion.span
+                  layoutId="mobile-active-route"
+                  className="site-nav-link__active"
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0 }
+                      : { type: 'spring', stiffness: 360, damping: 34 }
+                  }
+                />
+              ) : null}
+              <span className="relative z-10">{link.label}</span>
             </Link>
           );
         })}

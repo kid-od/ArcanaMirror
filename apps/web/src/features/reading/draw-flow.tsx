@@ -3,7 +3,7 @@
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { useCallback, useRef, useState, useTransition } from 'react';
 import { useLocale } from '@/src/i18n/locale-provider';
 import {
@@ -279,7 +279,7 @@ export function DrawFlow({
         className="draw-question-panel glass-panel-soft hero-gradient rounded-[1.7rem] p-4 sm:rounded-[2.4rem] sm:p-5 md:p-6 lg:p-7"
       >
         <div className="grid gap-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-start">
-          <div className="flex min-w-0 h-full flex-col">
+          <div className="draw-question-intro order-2 flex min-w-0 h-full flex-col lg:order-1">
             <p className="apple-eyebrow">{messages.drawFlow.ritualFlow}</p>
             <h1 className="page-title mt-4 text-[var(--color-foreground)]">
               {title}
@@ -335,7 +335,10 @@ export function DrawFlow({
             </div>
           </div>
 
-          <div className="min-w-0 rounded-[1.45rem] bg-[var(--color-surface-lowest)] p-4 shadow-[var(--shadow-soft)] sm:rounded-[1.9rem] sm:p-5">
+          <div
+            data-ready={questionReady}
+            className="draw-question-form order-1 min-w-0 rounded-[1.45rem] bg-[var(--color-surface-lowest)] p-4 shadow-[var(--shadow-soft)] sm:rounded-[1.9rem] sm:p-5 lg:order-2"
+          >
             <p className="apple-eyebrow">{messages.drawFlow.stepOne}</p>
             <h2 className="mt-3 text-[1.85rem] font-semibold leading-tight tracking-[-0.025em] text-[var(--color-foreground)] sm:text-[2.2rem]">
               {messages.drawFlow.stepTitle}
@@ -350,6 +353,7 @@ export function DrawFlow({
                 value={question}
                 onChange={(event) => handleQuestionChange(event.target.value)}
                 rows={5}
+                aria-describedby="ritual-question-status"
                 placeholder={messages.drawFlow.questionPlaceholder}
                 className="apple-input min-h-[9.5rem] w-full rounded-[1.2rem] px-4 py-4 text-base sm:rounded-[1.45rem] sm:px-5"
               />
@@ -369,16 +373,18 @@ export function DrawFlow({
             </div>
 
             <div className="mt-6 grid gap-3 sm:flex sm:flex-wrap sm:items-center sm:gap-4">
-              <button
+              <motion.button
                 type="button"
                 onClick={handleBeginRitual}
                 disabled={!questionReady || isDeckLoading}
-                className="apple-button-primary inline-flex justify-center rounded-full px-6 py-3 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-45"
+                data-ready={questionReady && !isDeckLoading}
+                whileTap={reducedMotion ? undefined : { scale: 0.975 }}
+                className="ritual-begin-button apple-button-primary inline-flex justify-center rounded-full px-6 py-3 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-45"
               >
                 {isDeckLoading
                   ? messages.drawFlow.gesture.loadingDeck
                   : messages.drawFlow.beginRitual}
-              </button>
+              </motion.button>
               <Link
                 href="/cards"
                 className="apple-button-secondary inline-flex justify-center rounded-full px-5 py-3 text-sm"
@@ -387,7 +393,11 @@ export function DrawFlow({
               </Link>
             </div>
 
-            <p className="mt-3 text-sm leading-7 text-[var(--color-muted)]">
+            <p
+              id="ritual-question-status"
+              aria-live="polite"
+              className="mt-3 text-sm leading-7 text-[var(--color-muted)]"
+            >
               {questionReady
                 ? messages.drawFlow.questionReady
                 : messages.drawFlow.questionNotReady}

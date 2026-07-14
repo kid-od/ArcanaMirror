@@ -1,4 +1,5 @@
 import { ReactNode } from 'react';
+import { ScrollProgress } from './scroll-progress';
 import { SiteFooter } from './site-footer';
 import { SiteHeader } from './site-header';
 
@@ -10,7 +11,7 @@ export function SiteFrame({ children }: SiteFrameProps) {
   return (
     <div className="relative isolate min-h-screen overflow-x-clip">
       <div className="arcana-page-veil pointer-events-none fixed inset-0 z-0" />
-      <div className="arcana-scroll-spine pointer-events-none fixed right-3 top-[calc(var(--site-header-height)+1rem)] z-20 hidden h-[calc(100vh-var(--site-header-height)-2rem)] w-px lg:block" />
+      <ScrollProgress />
 
       <div className="pointer-events-none absolute inset-0 z-0">
         <div className="ambient-orb absolute left-[-8rem] top-[-8rem] h-[24rem] w-[24rem] rounded-full bg-[radial-gradient(circle,_var(--ambient-violet),_transparent_68%)]" />
