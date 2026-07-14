@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useDeferredValue, useMemo, useState } from 'react';
 import { SectionHeading } from '@/src/components/section-heading';
 import { StatePanel } from '@/src/components/state-panel';
@@ -15,6 +16,7 @@ type CardsLibraryProps = {
 
 export function CardsLibrary({ cards, filters }: CardsLibraryProps) {
   const { locale, messages } = useLocale();
+  const prefersReducedMotion = useReducedMotion();
   const [activeFilter, setActiveFilter] = useState('all');
   const [query, setQuery] = useState('');
   const deferredQuery = useDeferredValue(query.trim().toLowerCase());
@@ -81,33 +83,59 @@ export function CardsLibrary({ cards, filters }: CardsLibraryProps) {
           description={messages.cards.noMatchesDescription}
         />
       ) : (
-        <section className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-          {visibleCards.map((card) => (
-            <Link
-              key={card.id}
-              href={`/cards/${card.slug}`}
-              className="interactive-surface flex h-full flex-col gap-5 rounded-[2rem] bg-[var(--color-surface-lowest)] p-4 shadow-[var(--shadow-soft)]"
-            >
-              <TarotCardVisual
-                locale={locale}
-                name={card.name}
-                imageUrl={card.imageUrl}
-                arcana={card.arcana}
-                suit={card.suit}
-                details="compact"
-                className="w-full shrink-0"
-              />
-              <div className="px-2 pb-2">
-                <p className="font-display text-2xl text-[var(--color-foreground)]">
-                  {card.name}
-                </p>
-                <p className="mt-3 text-sm leading-8 text-[var(--color-muted)]">
-                  {card.description}
-                </p>
-              </div>
-            </Link>
-          ))}
-        </section>
+        <motion.section
+          layout={!prefersReducedMotion}
+          className="cards-library-grid grid gap-6 sm:grid-cols-2 xl:grid-cols-3"
+        >
+          <AnimatePresence initial={false} mode="popLayout">
+            {visibleCards.map((card, index) => (
+              <motion.div
+                layout={!prefersReducedMotion}
+                key={card.id}
+                initial={
+                  prefersReducedMotion
+                    ? false
+                    : { opacity: 0, y: 14, scale: 0.985 }
+                }
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={
+                  prefersReducedMotion
+                    ? undefined
+                    : { opacity: 0, y: 8, scale: 0.98 }
+                }
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.32,
+                  delay: prefersReducedMotion ? 0 : Math.min(index, 5) * 0.035,
+                  ease: [0.22, 1, 0.36, 1],
+                  layout: { duration: prefersReducedMotion ? 0 : 0.28 },
+                }}
+              >
+                <Link
+                  href={`/cards/${card.slug}`}
+                  className="interactive-surface flex h-full flex-col gap-5 rounded-[2rem] bg-[var(--color-surface-lowest)] p-4 shadow-[var(--shadow-soft)]"
+                >
+                  <TarotCardVisual
+                    locale={locale}
+                    name={card.name}
+                    imageUrl={card.imageUrl}
+                    arcana={card.arcana}
+                    suit={card.suit}
+                    details="compact"
+                    className="w-full shrink-0"
+                  />
+                  <div className="px-2 pb-2">
+                    <p className="font-display text-2xl text-[var(--color-foreground)]">
+                      {card.name}
+                    </p>
+                    <p className="mt-3 text-sm leading-8 text-[var(--color-muted)]">
+                      {card.description}
+                    </p>
+                  </div>
+                </Link>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.section>
       )}
     </div>
   );

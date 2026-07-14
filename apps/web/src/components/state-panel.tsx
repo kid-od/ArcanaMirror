@@ -5,6 +5,7 @@ type StatePanelProps = {
   description: string;
   eyebrow?: string;
   tone?: 'default' | 'error' | 'success';
+  compact?: boolean;
   action?: {
     href: string;
     label: string;
@@ -25,19 +26,24 @@ export function StatePanel({
   description,
   eyebrow,
   tone = 'default',
+  compact = false,
   action,
 }: StatePanelProps) {
   return (
     <section
-      className={`rounded-[1.9rem] border p-6 backdrop-blur-[16px] ${toneStyles[tone]}`}
+      className={`${compact ? 'rounded-[1.35rem] p-4' : 'rounded-[1.9rem] p-6'} border backdrop-blur-[16px] ${toneStyles[tone]}`}
     >
       {eyebrow ? (
         <p className="apple-eyebrow">{eyebrow}</p>
       ) : null}
-      <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-[var(--color-foreground)]">
+      <h2
+        className={`${compact ? 'mt-2 text-xl leading-snug' : 'mt-3 text-3xl'} font-semibold tracking-[-0.035em] text-[var(--color-foreground)]`}
+      >
         {title}
       </h2>
-      <p className="mt-3 max-w-2xl text-sm leading-7 text-[var(--color-muted)]">
+      <p
+        className={`${compact ? 'mt-2 leading-6' : 'mt-3 leading-7'} max-w-2xl text-sm text-[var(--color-muted)]`}
+      >
         {description}
       </p>
       {action ? (

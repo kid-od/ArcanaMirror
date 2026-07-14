@@ -154,7 +154,7 @@ export function TarotCardVisual({
 
   return (
     <figure
-      className={`group glass-panel glass-panel-strong relative overflow-hidden rounded-[2rem] ${
+      className={`tarot-card-shell group glass-panel glass-panel-strong relative overflow-hidden rounded-[2rem] ${
         compactMode ? 'p-2.5' : 'p-3'
       } ${className}`}
     >
@@ -185,7 +185,7 @@ export function TarotCardVisual({
             width={384}
             height={640}
             unoptimized
-            className={`aspect-[3/5] h-auto w-full object-cover transition-transform duration-700 ${
+            className={`tarot-card-art aspect-[3/5] h-auto w-full object-cover transition-transform duration-700 ${
               orientation === 'reversed'
                 ? 'rotate-180'
                 : 'group-hover:scale-[1.02]'

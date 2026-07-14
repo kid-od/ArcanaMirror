@@ -107,6 +107,7 @@ export default async function HomePage() {
               ) : (
                 <div className="arcana-daily-empty mt-4">
                   <StatePanel
+                    compact
                     eyebrow={messages.home.dailyUnavailableEyebrow}
                     title={messages.home.dailyUnavailableTitle}
                     description={messages.home.dailyUnavailableDescription}
